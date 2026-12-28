@@ -7,7 +7,7 @@
 
 //! `ctl` and `status` CLI client commands over the monitor's abstract control socket and `<work_dir>/module.prop`.
 
-use crate::constants::{MonitorCommand, RearmResult};
+use crate::constants::{DaemonSocketAction, MonitorCommand, RearmResult};
 use crate::monitor::proc_utils::get_tracer_pid;
 use rustix::fd::{AsRawFd, OwnedFd};
 use rustix::net::{
@@ -15,7 +15,7 @@ use rustix::net::{
     sendto, socket_with,
 };
 use std::fs;
-use std::io;
+use std::io::{self, Read, Write};
 use std::path::Path;
 use std::thread;
 use std::time::Duration;
@@ -280,6 +280,70 @@ pub fn handle_ctl(work_dir: &Path, action: Option<&str>) -> i32 {
     } else {
         1
     }
+}
+
+/// Entry point for `refresh`: asks the running daemon to rebuild its module snapshot.
+///
+/// The daemon keeps module libraries as immutable memfds and sends the current snapshot to
+/// each app only while that app is specializing. Swapping the snapshot here therefore makes
+/// new app processes load the new set while existing processes keep their already-mapped
+/// libraries and companion connections.
+pub fn handle_refresh(work_dir: &Path) -> i32 {
+    if unsafe { libc::geteuid() } != 0 {
+        eprintln!("error: module refresh requires root");
+        return 1;
+    }
+
+    let workdir = work_dir.to_string_lossy();
+    let salt = crate::utils::read_boot_salt(&workdir);
+    if salt.is_empty() {
+        eprintln!(
+            "error: daemon socket salt not found in {}; is BakaZygisk running?",
+            work_dir.display()
+        );
+        return 1;
+    }
+    let socket_name = crate::utils::daemon_socket_name_with_salt(&workdir, &salt);
+
+    for attempt in 0..5 {
+        if attempt > 0 {
+            thread::sleep(CTL_RETRY_DELAY);
+        }
+        let mut stream = match crate::utils::connect_abstract_stream(&socket_name) {
+            Ok(stream) => stream,
+            Err(e) if attempt < 4 => {
+                if attempt == 0 {
+                    eprintln!("waiting for zygiskd control socket: {e}");
+                }
+                continue;
+            }
+            Err(e) => {
+                eprintln!("error: unable to connect to zygiskd: {e}");
+                return 1;
+            }
+        };
+
+        let _ = stream.set_read_timeout(Some(Duration::from_secs(3)));
+        let _ = stream.set_write_timeout(Some(Duration::from_secs(3)));
+        if let Err(e) = stream.write_all(&[DaemonSocketAction::RefreshModules as u8]) {
+            eprintln!("error: write refresh request: {e}");
+            return 1;
+        }
+        let mut ack = [0u8; 1];
+        if let Err(e) = stream.read_exact(&mut ack) {
+            eprintln!("error: read refresh reply: {e}");
+            return 1;
+        }
+        if ack[0] != 1 {
+            eprintln!("error: zygiskd rejected the module refresh");
+            return 1;
+        }
+        println!("refresh: ok");
+        return 0;
+    }
+
+    eprintln!("error: unable to connect to zygiskd");
+    1
 }
 
 /// Entry point for `status`.

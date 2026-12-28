@@ -96,9 +96,20 @@ Everyday tasks need no terminal. The bundled WebUI works offline, uses a Materia
 
 | Tab | Contents |
 | :--- | :--- |
-| Overview | Monitor, Zygote, and daemon status; device, ROM, kernel, SDK, and ABI info; active modules with type, companion, and target |
+| Overview | Monitor, Zygote, and daemon status; device, ROM, kernel, SDK, and ABI info; active modules with type, companion, and target; **Reload Modules** |
 | Exclusion | App search, **All** / **Excluded** filter, shared-UID sync, **Restart app** badges, **Unmount for excluded apps** switch |
 | Settings | Hiding options, monitoring mode, PLT hook engine, language picker, one-tap diagnostic summary |
+
+### Live module reload
+
+The daemon can rescan `/data/adb/modules` without a reboot. Press **Reload Modules** on the Overview tab, or run the installed daemon binary as root:
+
+```sh
+/data/adb/modules/zygisksu/bin/zygiskd64 --workdir /data/system_de/0/.nz refresh
+# or zygiskd32 on a 32-bit-only installation
+```
+
+Newly installed modules and updated module `.so` files are served to apps that start after the refresh; modules with `disable` or `remove` markers are left out. Zygisk Next target plans are rebuilt for new processes. Already-running apps keep the modules they loaded, so the refresh does not force a restart or soft-reboot.
 
 ### Boot-completed property spoofing
 

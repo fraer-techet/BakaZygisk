@@ -87,5 +87,7 @@
   "apps_no_match": "一致するアプリはありません",
   "pending_restart": "再起動待ち",
   "shared_uid": "他の {n} 個のパッケージと UID を共有（まとめて切り替わります）",
-  "shared_uid_system": "システムパッケージと UID を共有しているため除外できません"
+  "shared_uid_system": "システムパッケージと UID を共有しているため除外できません",
+  "reload_modules": "モジュールを再読み込み",
+  "modules_reload_failed": "モジュールの再読み込みに失敗しました"
 }

@@ -127,6 +127,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("btn-reload").addEventListener("click", () => {
     refresh(true);
   });
+  $("btn-reload-modules").addEventListener("click", reloadModules);
   $("btn-copy-diag").addEventListener("click", copyDiagnostics);
   $("btn-copy-diag-settings").addEventListener("click", copyDiagnostics);
 
@@ -401,6 +402,47 @@ function applyTranslations() {
 
   renderOverview();
   renderApps();
+}
+
+function moduleRefreshCommand() {
+  const bin64 = `${MODULE_BIN_DIR}/zygiskd64`;
+  const bin32 = `${MODULE_BIN_DIR}/zygiskd32`;
+  return [
+    `_zd=${shellQuoteArg(bin64)};`,
+    `[ -x "$_zd" ] || _zd=${shellQuoteArg(bin32)};`,
+    `[ -x "$_zd" ] || { echo "zygiskd binary not found" >&2; exit 127; };`,
+    `"$_zd" --workdir ${shellQuoteArg(CONFIG_DIR)} refresh`,
+  ].join("\n");
+}
+
+async function reloadModules() {
+  const button = $("btn-reload-modules");
+  if (!button || button.disabled || refreshing) {
+    return;
+  }
+  const exec = getExec();
+  if (!exec) {
+    showToast("bridge_missing", true);
+    return;
+  }
+
+  button.disabled = true;
+  button.classList.add("loading");
+  button.setAttribute("aria-busy", "true");
+  try {
+    const result = await exec(moduleRefreshCommand());
+    if (!result || result.code !== 0) {
+      showToast("modules_reload_failed", true);
+      return;
+    }
+    await refresh(true);
+  } catch (_) {
+    showToast("modules_reload_failed", true);
+  } finally {
+    button.classList.remove("loading");
+    button.disabled = false;
+    button.removeAttribute("aria-busy");
+  }
 }
 
 function updatePltEngineButtons() {

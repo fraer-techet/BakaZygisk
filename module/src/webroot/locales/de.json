@@ -87,5 +87,7 @@
   "apps_no_match": "Keine passenden Apps",
   "pending_restart": "Neu starten",
   "shared_uid": "Teilt UID mit {n} weiteren Paket(en); schaltet gemeinsam",
-  "shared_uid_system": "Teilt UID mit einem Systempaket und kann nicht ausgeschlossen werden"
+  "shared_uid_system": "Teilt UID mit einem Systempaket und kann nicht ausgeschlossen werden",
+  "reload_modules": "Module neu laden",
+  "modules_reload_failed": "Module konnten nicht neu geladen werden"
 }

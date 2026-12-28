@@ -87,5 +87,7 @@
   "apps_no_match": "Tidak ada aplikasi yang cocok",
   "pending_restart": "Muat ulang app",
   "shared_uid": "Berbagi UID dengan {n} paket lain; ikut berubah bersama",
-  "shared_uid_system": "Berbagi UID dengan paket sistem dan tidak dapat dikecualikan"
+  "shared_uid_system": "Berbagi UID dengan paket sistem dan tidak dapat dikecualikan",
+  "reload_modules": "Muat ulang modul",
+  "modules_reload_failed": "Gagal memuat ulang modul"
 }

@@ -87,5 +87,7 @@
   "apps_no_match": "No matching apps",
   "pending_restart": "Restart app",
   "shared_uid": "Shares a UID with {n} other package(s); they switch together",
-  "shared_uid_system": "Shares a UID with a system package and cannot be excluded"
+  "shared_uid_system": "Shares a UID with a system package and cannot be excluded",
+  "reload_modules": "Reload Modules",
+  "modules_reload_failed": "Failed to reload modules"
 }

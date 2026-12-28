@@ -87,5 +87,7 @@
   "apps_no_match": "일치하는 앱 없음",
   "pending_restart": "앱 재시작 필요",
   "shared_uid": "다른 패키지 {n}개와 UID를 공유하며 함께 전환됩니다",
-  "shared_uid_system": "시스템 패키지와 UID를 공유하므로 제외할 수 없습니다"
+  "shared_uid_system": "시스템 패키지와 UID를 공유하므로 제외할 수 없습니다",
+  "reload_modules": "모듈 다시 불러오기",
+  "modules_reload_failed": "모듈을 다시 불러오지 못했습니다"
 }

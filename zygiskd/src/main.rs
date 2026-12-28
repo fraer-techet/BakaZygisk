@@ -106,7 +106,7 @@ fn select_log_tag<'a>(process_name: &'a str, subcmd: Option<&str>) -> &'a str {
     match subcmd {
         Some("monitor") => lp_select!("zygisk-monitor32", "zygisk-monitor64"),
         Some("nsdaemon") => lp_select!("zygisk-ns32", "zygisk-ns64"),
-        Some("ctl" | "status") => "zygisk-ctl",
+        Some("ctl" | "status" | "refresh") => "zygisk-ctl",
         Some("stage") => "zygisk-stage",
         _ => process_name,
     }
@@ -123,7 +123,7 @@ fn main() {
             let Some(dir) = args.get(2).map(String::as_str) else {
                 init_android_logger(process_name);
                 error!(
-                    "Usage: zygiskd [--workdir <path>] [monitor | nsdaemon <fd> [init|respawn] | stage <name> | ctl <action> | status | companion <fd> | zn-companion <lib> <fd> | version | root]"
+                    "Usage: zygiskd [--workdir <path>] [monitor | nsdaemon <fd> [init|respawn] | stage <name> | ctl <action> | status | refresh | companion <fd> | zn-companion <lib> <fd> | version | root]"
                 );
                 std::process::exit(1);
             };
@@ -183,6 +183,12 @@ fn main() {
         }
         Some("status") => {
             let code = ctl::handle_status(effective_workdir);
+            if code != 0 {
+                std::process::exit(code);
+            }
+        }
+        Some("refresh") => {
+            let code = ctl::handle_refresh(effective_workdir);
             if code != 0 {
                 std::process::exit(code);
             }

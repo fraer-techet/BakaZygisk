@@ -87,5 +87,7 @@
   "apps_no_match": "没有匹配的应用",
   "pending_restart": "需重启应用",
   "shared_uid": "与另外 {n} 个应用包共用 UID，会一起切换",
-  "shared_uid_system": "与系统应用包共用 UID，无法排除"
+  "shared_uid_system": "与系统应用包共用 UID，无法排除",
+  "reload_modules": "重新加载模块",
+  "modules_reload_failed": "无法重新加载模块"
 }

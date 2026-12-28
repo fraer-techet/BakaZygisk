@@ -87,5 +87,7 @@
   "apps_no_match": "Eşleşen uygulama yok",
   "pending_restart": "Yeniden başlat",
   "shared_uid": "{n} başka paketle UID paylaşıyor; birlikte değişir",
-  "shared_uid_system": "Sistem paketiyle UID paylaşıyor, hariç tutulamaz"
+  "shared_uid_system": "Sistem paketiyle UID paylaşıyor, hariç tutulamaz",
+  "reload_modules": "Modülleri Yeniden Yükle",
+  "modules_reload_failed": "Modüller yeniden yüklenemedi"
 }
