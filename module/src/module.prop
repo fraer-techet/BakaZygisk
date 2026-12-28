@@ -1,0 +1,9 @@
+id=${moduleId}
+name=${moduleName}
+version=${versionName}
+versionCode=${versionCode}
+author=JingMatrix, NkBe
+description=Zygote injection with ptrace.
+updateJson=${updateJson}
+banner=https://nkbe.top/bakazygisk/banner.png
+managedFeatures=kernel_umount
