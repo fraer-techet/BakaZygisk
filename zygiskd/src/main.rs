@@ -1,6 +1,6 @@
 // src/main.rs
 
-//! Main entry point for the NeoZygisk daemon and its companion processes.
+//! Main entry point for the BakaZygisk daemon and its companion processes.
 //!
 //! # Zygiskd Architecture Overview
 //!
@@ -209,7 +209,7 @@ fn main() {
             _ => error!("ZN companion: Missing lib_path or fd argument."),
         },
         Some("version") => {
-            println!("NyaZygisk daemon {}", ZKSU_VERSION);
+            println!("BakaZygisk daemon {}", ZKSU_VERSION);
         }
         Some("root") => {
             root_impl::setup();
@@ -243,7 +243,7 @@ fn main_daemon_entry(tmp_path: Option<&str>) -> anyhow::Result<()> {
     // Detect and globally set the root implementation.
     root_impl::setup();
     log::info!("Current root implementation: {:?}", root_impl::get());
-    // NyaZygisk owns mount cleanup for app processes. Keep the root solution from
+    // BakaZygisk owns mount cleanup for app processes. Keep the root solution from
     // performing the same work independently before our namespace policy runs.
     root_impl::take_over_umount();
     zygiskd::main(tmp_path, self_exe)

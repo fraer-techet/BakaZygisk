@@ -581,7 +581,7 @@ mod tests {
 
     #[test]
     fn config_prop_init_agent_toggle_parsing() {
-        let dir = std::env::temp_dir().join(format!("nya_proc_cfg_{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("baka_proc_cfg_{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
 

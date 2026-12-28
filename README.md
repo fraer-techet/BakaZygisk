@@ -1,13 +1,14 @@
 <div align="center">
 
-# NyaZygisk
+# BakaZygisk
 
 **Open-source Zygisk implementation for APatch, KernelSU, and Magisk**
 
-[![Release](https://img.shields.io/github/v/release/HSSkyBoy/NyaZygisk?label=Release&logo=github)](https://github.com/HSSkyBoy/NyaZygisk/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/HSSkyBoy/NyaZygisk/total?label=Downloads)](https://github.com/HSSkyBoy/NyaZygisk/releases)
-[![License](https://img.shields.io/github/license/HSSkyBoy/NyaZygisk?logo=gnu)](LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-%40NyaZygisk-blue?logo=telegram)](https://t.me/nyazygisk)
+[![Release](https://img.shields.io/github/v/release/fraer-techet/BakaZygisk?label=Release&logo=github)](https://github.com/fraer-techet/BakaZygisk/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/fraer-techet/BakaZygisk/total?label=Downloads)](https://github.com/fraer-techet/BakaZygisk/releases)
+[![License](https://img.shields.io/github/license/fraer-techet/BakaZygisk?logo=gnu)](LICENSE)
+[![Fork of NyaZygisk](https://img.shields.io/badge/fork%20of-NyaZygisk-6750A4?logo=github)](https://github.com/HSSkyBoy/NyaZygisk)
+[![Telegram](https://img.shields.io/badge/Telegram-%40BakaZygisk-blue?logo=telegram)](https://t.me/bakazygisk)
 
 [Features](#features) · [How it works](#how-it-works) · [Compatibility](#compatibility) · [Installation](#installation) · [Usage](#usage) · [Configuration](#configuration-reference) · [FAQ](#faq) · [Building](#building)
 
@@ -17,7 +18,7 @@ English | [简体中文](README_zh-CN.md)
 
 ---
 
-NyaZygisk is an open-source Zygisk implementation for APatch, KernelSU, and Magisk, forked from [JingMatrix/NeoZygisk](https://github.com/JingMatrix/NeoZygisk) and maintained independently. A single GPL-3.0 module provides the classic Zygisk, Zygisk Next, and HyperOS Runtime interfaces, so existing modules run without stacking several loaders.
+BakaZygisk is an independent fork of [NyaZygisk](https://github.com/HSSkyBoy/NyaZygisk), which is itself based on [JingMatrix/NeoZygisk](https://github.com/JingMatrix/NeoZygisk). A single GPL-3.0 module provides the classic Zygisk, Zygisk Next, and HyperOS Runtime interfaces, so existing modules run without stacking several loaders.
 
 The project's other focus is leaving fewer traces behind. By default it does not keep `init` under trace, it hides mounts without unmounting inside Zygote, and it cleans up after modules unload. Most of this happens automatically, with nothing to configure after installation.
 
@@ -53,7 +54,7 @@ Some features need to reach processes that are not forked from Zygote.
 
 ### Low-trace monitoring
 
-A monitor that stays attached to `init` with `ptrace` leaves a non-zero `TracerPid` in `/proc/1/status`. By default NyaZygisk uses a small resident bridge, `libsys_bridge.so`, which patches PLT/GOT entries in `init` to learn about process launches, then tracks Zygote exits with `pidfd_open` and `epoll` (Linux 5.3+, falling back to timer-based liveness polling on older kernels).
+A monitor that stays attached to `init` with `ptrace` leaves a non-zero `TracerPid` in `/proc/1/status`. By default BakaZygisk uses a small resident bridge, `libsys_bridge.so`, which patches PLT/GOT entries in `init` to learn about process launches, then tracks Zygote exits with `pidfd_open` and `epoll` (Linux 5.3+, falling back to timer-based liveness polling on older kernels).
 
 - PID 1 stays at `TracerPid: 0` in normal operation.
 - No `libc.so` code pages are modified, and PID 1's `wait*` calls are not hooked.
@@ -82,7 +83,7 @@ The built-in linker falls back to the system linker for unsupported features suc
 
 ### CleanNs mount hiding
 
-Root solutions and modules usually overlay system files with mounts, which apps can detect. Instead of unmounting them one by one in the app process, NyaZygisk prepares a clean mount namespace in advance and moves target apps into it.
+Root solutions and modules usually overlay system files with mounts, which apps can detect. Instead of unmounting them one by one in the app process, BakaZygisk prepares a clean mount namespace in advance and moves target apps into it.
 
 - A resident `nsdaemon` keeps the reference namespace and restarts if it exits.
 - Target apps enter with `setns()` at specialization, skipping only when a child zygote (`app_zygote` or `webview_zygote`) holds conflicting open files.
@@ -91,7 +92,7 @@ Root solutions and modules usually overlay system files with mounts, which apps 
 
 ### Offline WebUI
 
-Everyday tasks need no terminal. The bundled WebUI works offline, has light and dark themes, and supports 13 languages via modular `locales/*.json` files (follow system or choose from the language picker).
+Everyday tasks need no terminal. The bundled WebUI works offline, uses a Material You (Pixel) design with light and dark themes, and supports 13 languages via modular `locales/*.json` files (follow system or choose from the language picker).
 
 | Tab | Contents |
 | :--- | :--- |
@@ -135,7 +136,7 @@ See the [Architecture & Implementation Comparison](https://nkbe.top/posts/zygisk
 | Magisk | 26400 or newer, with built-in Zygisk disabled |
 | OEM runtime | Xiaomi HyperOS `hyos_spawner` |
 
-> **32-bit apps**: on 64-bit devices NyaZygisk injects only the 64-bit Zygote, so 32-bit apps load no Zygisk modules. The `armeabi-v7a` build is for 32-bit-only devices.
+> **32-bit apps**: on 64-bit devices BakaZygisk injects only the 64-bit Zygote, so 32-bit apps load no Zygisk modules. The `armeabi-v7a` build is for 32-bit-only devices.
 
 ## Installation
 
@@ -148,7 +149,7 @@ See the [Architecture & Implementation Comparison](https://nkbe.top/posts/zygisk
 
 ### Steps
 
-1. Download the latest `release` zip from [GitHub Releases](https://github.com/HSSkyBoy/NyaZygisk/releases/latest). Use `debug` builds only to collect logs for bug reports.
+1. Download the latest `release` zip from [GitHub Releases](https://github.com/fraer-techet/BakaZygisk/releases/latest). Use `debug` builds only to collect logs for bug reports.
 2. Flash it in APatch, KernelSU, or Magisk. Recovery installation is not supported.
 3. Reboot.
 4. Open the module WebUI or read the module description, and check that the monitor, Zygote, and daemon are running.
@@ -169,7 +170,7 @@ To uninstall, remove the module in your root manager. The uninstall script delet
 | APatch / FolkPatch | Use WebUI **Exclusion**, or the manager's per-app "Umount modules" switch |
 | Magisk | Use "Configure DenyList" or the WebUI; keep "Enforce DenyList" off |
 
-The global default on KernelSU and SukiSU marks every non-root app as DenyListed, and that blanket unmounting can break module overlays or confuse DenyList-aware modules. Magisk's "Enforce DenyList" is Magisk's own mechanism, separate from NyaZygisk, and may conflict with mount hiding.
+The global default on KernelSU and SukiSU marks every non-root app as DenyListed, and that blanket unmounting can break module overlays or confuse DenyList-aware modules. Magisk's "Enforce DenyList" is Magisk's own mechanism, separate from BakaZygisk, and may conflict with mount hiding.
 
 ### DenyList vs app exclusion
 
@@ -189,7 +190,7 @@ Exclusion also covers apps sharing a UID and isolated services. System apps, and
 
 ### Opening the WebUI
 
-KernelSU, SukiSU, APatch, and FolkPatch open it from the manager. The Magisk app has no module WebUI, so use WebUI X or MMRL. See the [WebUI Guide](https://nkbe.top/posts/nyazygisk-webui-guide/) for each tab.
+KernelSU, SukiSU, APatch, and FolkPatch open it from the manager. The Magisk app has no module WebUI, so use WebUI X or MMRL. The [Offline WebUI](#offline-webui) section above lists the available tabs and settings.
 
 ## Configuration reference
 
@@ -255,7 +256,7 @@ No. Results depend on the device, ROM, and detector, and **no Zygisk implementat
 
 ### Reporting a bug
 
-Open a [GitHub issue](https://github.com/HSSkyBoy/NyaZygisk/issues) with:
+Open a [GitHub issue](https://github.com/fraer-techet/BakaZygisk/issues) with:
 
 1. The WebUI **Diagnostics** summary, which lists version, environment, status, settings, and active modules.
 2. Steps to reproduce.
@@ -264,8 +265,8 @@ Open a [GitHub issue](https://github.com/HSSkyBoy/NyaZygisk/issues) with:
 ## Building
 
 ```sh
-git clone --recurse-submodules https://github.com/HSSkyBoy/NyaZygisk.git
-cd NyaZygisk
+git clone --recurse-submodules https://github.com/fraer-techet/BakaZygisk.git
+cd BakaZygisk
 ./gradlew zipRelease
 ```
 
@@ -273,12 +274,13 @@ See the [CI workflow](.github/workflows/ci.yml) for the required JDK, Android SD
 
 ## Community
 
-- Telegram channel: [@NyaZygisk](https://t.me/nyazygisk)
-- Bug reports: [GitHub Issues](https://github.com/HSSkyBoy/NyaZygisk/issues)
+- Telegram channel: [@BakaZygisk](https://t.me/bakazygisk)
+- Bug reports: [GitHub Issues](https://github.com/fraer-techet/BakaZygisk/issues)
 
 ## Credits
 
-- [NeoZygisk](https://github.com/JingMatrix/NeoZygisk): upstream base project
+- [NyaZygisk](https://github.com/HSSkyBoy/NyaZygisk): fork source and inherited implementation
+- [NeoZygisk](https://github.com/JingMatrix/NeoZygisk): base project used by NyaZygisk
 - [XiaoTong6666/NeoZygisk](https://github.com/XiaoTong6666/NeoZygisk): [XiaoTong6666](https://github.com/XiaoTong6666)'s `init` lifecycle bridge protocol, `ZygoteRecovery` state machine, and `ElfImage` bounds validation
 - [Magisk](https://github.com/topjohnwu/Magisk): Android root and Zygisk foundation
 - [ZygiskNext](https://github.com/Dr-TSNG/ZygiskNext): original Zygisk Next architecture and API

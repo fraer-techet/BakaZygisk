@@ -1,7 +1,7 @@
 #!/system/bin/sh
-# Remove runtime directories left by older NyaZygisk versions.
-rm -rf -- /data/system/nyazygisk
-rm -rf -- /data/system_de/nyazygisk
+# Remove runtime directories left by older BakaZygisk versions.
+rm -rf -- /data/system/bakazygisk
+rm -rf -- /data/system_de/bakazygisk
 
 # Restore clean module.prop description when disabled or uninstalled.
 MODDIR="/data/adb/modules/zygisksu"

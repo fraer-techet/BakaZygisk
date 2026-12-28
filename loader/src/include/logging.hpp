@@ -3,22 +3,22 @@
 #include <errno.h>
 
 #if defined(ZYGISK_INJECTOR_NO_LOG) || defined(LOG_DISABLED)
-[[gnu::format(printf, 1, 2)]] static inline void nyazygisk_discard_log(const char*, ...) noexcept {}
+[[gnu::format(printf, 1, 2)]] static inline void bakazygisk_discard_log(const char*, ...) noexcept {}
 
-#define NYAZYGISK_NOOP_LOG(fmt, ...)                                                               \
+#define BAKAZYGISK_NOOP_LOG(fmt, ...)                                                               \
     do {                                                                                           \
         if (false) {                                                                               \
-            nyazygisk_discard_log(fmt __VA_OPT__(, ) __VA_ARGS__);                                 \
+            bakazygisk_discard_log(fmt __VA_OPT__(, ) __VA_ARGS__);                                 \
         }                                                                                          \
     } while (0)
 
-#define LOGD(fmt, ...) NYAZYGISK_NOOP_LOG(fmt __VA_OPT__(, ) __VA_ARGS__)
-#define LOGV(fmt, ...) NYAZYGISK_NOOP_LOG(fmt __VA_OPT__(, ) __VA_ARGS__)
-#define LOGI(fmt, ...) NYAZYGISK_NOOP_LOG(fmt __VA_OPT__(, ) __VA_ARGS__)
-#define LOGW(fmt, ...) NYAZYGISK_NOOP_LOG(fmt __VA_OPT__(, ) __VA_ARGS__)
-#define LOGE(fmt, ...) NYAZYGISK_NOOP_LOG(fmt __VA_OPT__(, ) __VA_ARGS__)
-#define LOGF(fmt, ...) NYAZYGISK_NOOP_LOG(fmt __VA_OPT__(, ) __VA_ARGS__)
-#define PLOGE(fmt, ...) NYAZYGISK_NOOP_LOG(fmt __VA_OPT__(, ) __VA_ARGS__)
+#define LOGD(fmt, ...) BAKAZYGISK_NOOP_LOG(fmt __VA_OPT__(, ) __VA_ARGS__)
+#define LOGV(fmt, ...) BAKAZYGISK_NOOP_LOG(fmt __VA_OPT__(, ) __VA_ARGS__)
+#define LOGI(fmt, ...) BAKAZYGISK_NOOP_LOG(fmt __VA_OPT__(, ) __VA_ARGS__)
+#define LOGW(fmt, ...) BAKAZYGISK_NOOP_LOG(fmt __VA_OPT__(, ) __VA_ARGS__)
+#define LOGE(fmt, ...) BAKAZYGISK_NOOP_LOG(fmt __VA_OPT__(, ) __VA_ARGS__)
+#define LOGF(fmt, ...) BAKAZYGISK_NOOP_LOG(fmt __VA_OPT__(, ) __VA_ARGS__)
+#define PLOGE(fmt, ...) BAKAZYGISK_NOOP_LOG(fmt __VA_OPT__(, ) __VA_ARGS__)
 #else
 #include <android/log.h>
 #include <string.h>

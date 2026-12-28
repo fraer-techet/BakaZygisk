@@ -287,7 +287,7 @@ impl Drop for SharedShm {
 
 /// The main function for the zygiskd daemon.
 pub fn main(tmp_path: Option<&str>, self_exe: PathBuf) -> Result<()> {
-    info!("Welcome to NyaZygisk ({}) !", ZKSU_VERSION);
+    info!("Welcome to BakaZygisk ({}) !", ZKSU_VERSION);
 
     initialize_globals(tmp_path, self_exe)?;
     // Lenient at startup where a refresh is strict: the daemon serves the heartbeat, the
@@ -2882,7 +2882,7 @@ mod watcher_tests {
 
     #[test]
     fn inotify_tracks_atomic_renames_and_dir_removal() {
-        let base = std::env::temp_dir().join(format!("nyazygisk_inotify_test_{}", std::process::id()));
+        let base = std::env::temp_dir().join(format!("bakazygisk_inotify_test_{}", std::process::id()));
         let cfg_dir = base.join("work");
         let pkg_dir = base.join("system");
         let adb_dir = base.join("adb");
@@ -3036,7 +3036,7 @@ mod memfd_fallback_tests {
     #[test]
     fn unlinked_library_fallback_is_readable_unlinked_and_readonly() {
         let base = std::env::temp_dir().join(format!(
-            "nyazygisk_memfd_lib_test_{}",
+            "bakazygisk_memfd_lib_test_{}",
             std::process::id()
         ));
         let tmp_dir = base.join("work");
@@ -3078,7 +3078,7 @@ mod memfd_fallback_tests {
     #[test]
     fn unlinked_shm_fallback_shares_updates_and_denies_client_write() {
         let base = std::env::temp_dir().join(format!(
-            "nyazygisk_memfd_shm_test_{}",
+            "bakazygisk_memfd_shm_test_{}",
             std::process::id()
         ));
         let tmp_dir = base.join("work");
@@ -3155,7 +3155,7 @@ mod memfd_fallback_tests {
     #[test]
     fn concurrent_staged_library_fd_no_race_or_basename_collision() {
         let base = std::env::temp_dir().join(format!(
-            "nyazygisk_zn_stage_test_{}",
+            "bakazygisk_zn_stage_test_{}",
             std::process::id()
         ));
         let mod_a = base.join("mod_a");
@@ -3244,7 +3244,7 @@ mod memfd_fallback_tests {
         assert!(!is_stale_zn_lib_staging_name("0123456789abcdef_foo.so"));
 
         let base = std::env::temp_dir().join(format!(
-            "nyazygisk_stale_sweep_test_{}",
+            "bakazygisk_stale_sweep_test_{}",
             std::process::id()
         ));
         let work = base.join("work");

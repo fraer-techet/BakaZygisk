@@ -232,7 +232,7 @@ async function exec(command, options = {}) {
   }
 }
 
-window.NeoZygiskWebUi = {
+window.BakaZygiskWebUi = {
   exec,
   getBridge,
   shellQuote,

@@ -32,18 +32,18 @@ pub const MIN_MAGISK_VERSION: i32 = unwrap_ctx!(parse_i32(match option_env!("MIN
     Some(v) => v,
     None => "26400",
 }));
-/// The version of the NeoZygisk daemon itself.
+/// The version of the BakaZygisk daemon itself.
 pub const ZKSU_VERSION: &str = match option_env!("ZKSU_VERSION") {
     Some(v) => v,
     None => "v2.7.0-dev",
 };
 
-/// 64-bit domain-separated FNV-1a build ID: hashes `"nyabld" || '\0' || version`.
+/// 64-bit domain-separated FNV-1a build ID: hashes `"bakabld" || '\0' || version`.
 /// Must match `zygiskd::Fnv1a64BuildId` in `loader/src/include/daemon.hpp` bit-for-bit.
 pub const fn fnv1a64_build_id(version: &str) -> u64 {
     let mut hash: u64 = 0xcbf29ce484222325;
     let mut i = 0;
-    let domain = b"nyabld";
+    let domain = b"bakabld";
     while i < domain.len() {
         hash ^= domain[i] as u64;
         hash = hash.wrapping_mul(0x100000001b3);

@@ -109,11 +109,11 @@ jobs:
               assert(relr_addrs[2] == 0x21000 + 3 * sizeof(ElfW(Addr)));
 
               // 3. ObfuscatedString decode + ScopedWipe
-              constexpr ObfuscatedString kTestStr("nyazygisk-test", 0x3d);
+              constexpr ObfuscatedString kTestStr("bakazygisk-test", 0x3d);
               char buf[kTestStr.size()] = {};
               {
                   ScopedWipe wipe(buf);
-                  assert(kTestStr.decode(buf) == "nyazygisk-test");
+                  assert(kTestStr.decode(buf) == "bakazygisk-test");
               }
               for (char c : buf) assert(c == 0);
 
@@ -128,7 +128,7 @@ jobs:
               init_bridge::format_abstract_socket_name(kWork, kSalt, sock_name);
               assert(sock_name[0] == '\0');
               assert(std::string_view(sock_name + 1, 32) == "5fc64b7f5a92fdac5eb33bb080992757");
-              assert(zygiskd::Fnv1a64BuildId("v2.7.2-524-abcdef0-release") == 0x73a0a01676f393beULL);
+              assert(zygiskd::Fnv1a64BuildId("v2.7.2-524-abcdef0-release") == 0x8b7c0b841ac5b6cdULL);
               return 0;
           }
           EOF
@@ -337,8 +337,8 @@ jobs:
         if: success()
         id: prepare_artifacts
         run: |
-          RELEASE_ZIP=$(find module/build/outputs/release -type f -name 'NyaZygisk-v*-release.zip')
-          DEBUG_ZIP=$(find module/build/outputs/release -type f -name 'NyaZygisk-v*-debug.zip')
+          RELEASE_ZIP=$(find module/build/outputs/release -type f -name 'BakaZygisk-v*-release.zip')
+          DEBUG_ZIP=$(find module/build/outputs/release -type f -name 'BakaZygisk-v*-debug.zip')
 
           RELEASE_NAME=$(basename "$RELEASE_ZIP" .zip)
           DEBUG_NAME=$(basename "$DEBUG_ZIP" .zip)
@@ -393,7 +393,7 @@ jobs:
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           TG_THREAD_ID: ${{ secrets.TG_THREAD_ID }}
           RELEASE_ZIP: ${{ steps.prepare_artifacts.outputs.RELEASE_ZIP }}
-          TITLE: NyaZygisk
+          TITLE: BakaZygisk
           VERSION: ${{ github.run_number }}
           BRANCH: ${{ github.ref_name }}
           COMMIT_URL: ${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}

@@ -200,7 +200,7 @@ impl StatusTracker {
         }
         mod_prop_text.push_str("description=[Monitor: ");
         mod_prop_text.push_str(monitor_icon);
-        mod_prop_text.push_str(", NyaZygisk ");
+        mod_prop_text.push_str(", BakaZygisk ");
         mod_prop_text.push_str(abi_pretty);
         mod_prop_text.push_str(": ");
         mod_prop_text.push_str(abi_icon);
@@ -328,7 +328,7 @@ mod tests {
 
     #[test]
     fn formats_status_and_protects_newer_installer_version_code() {
-        let dir = std::env::temp_dir().join(format!("nya_status_test_{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("baka_status_test_{}", std::process::id()));
         let work = dir.join("work");
         let moddir = dir.join("mod");
         let _ = fs::remove_dir_all(&dir);
@@ -338,10 +338,10 @@ mod tests {
         fs::write(
             moddir.join("module.prop"),
             "id=zygisksu\n\
-             name=NyaZygisk\n\
+             name=BakaZygisk\n\
              version=v2.7\n\
              versionCode=437\n\
-             description=[Monitor: NO, NyaZygisk 64-bit: NO] Zygote injection with ptrace.\n\
+             description=[Monitor: NO, BakaZygisk 64-bit: NO] Zygote injection with ptrace.\n\
              updateJson=https://example.com/u.json\n",
         )
         .unwrap();
@@ -364,7 +364,7 @@ mod tests {
 
         let runtime = fs::read_to_string(work.join("module.prop")).unwrap();
         assert!(runtime.contains(
-            "description=[Monitor: OK, NyaZygisk 64-bit: OK] Zygote injection with ptrace.\n"
+            "description=[Monitor: OK, BakaZygisk 64-bit: OK] Zygote injection with ptrace.\n"
         ));
         assert!(runtime.contains("monitor_status=agent\n"));
         assert!(runtime.contains("zygote_64_status=injected\n"));
@@ -394,7 +394,7 @@ mod tests {
 
     #[test]
     fn load_prefers_module_prop_orig_when_version_code_matches_and_never_modifies_it() {
-        let dir = std::env::temp_dir().join(format!("nya_status_orig_test_{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("baka_status_orig_test_{}", std::process::id()));
         let work = dir.join("work");
         let moddir = dir.join("mod");
         let _ = fs::remove_dir_all(&dir);
@@ -426,7 +426,7 @@ mod tests {
         );
 
         let installed = fs::read_to_string(moddir.join("module.prop")).unwrap();
-        assert!(installed.contains("description=[Monitor: OK, NyaZygisk 64-bit: OK] Clean original description.\n"));
+        assert!(installed.contains("description=[Monitor: OK, BakaZygisk 64-bit: OK] Clean original description.\n"));
         // module.prop.orig must never be modified.
         assert_eq!(
             fs::read_to_string(moddir.join("module.prop.orig")).unwrap(),

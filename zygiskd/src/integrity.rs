@@ -369,7 +369,7 @@ mod tests {
     #[test]
     fn verify_file_sha256_handles_match_mismatch_missing_and_none() {
         let path = std::env::temp_dir().join(format!(
-            "nyazygisk_integrity_test_{}.bin",
+            "bakazygisk_integrity_test_{}.bin",
             std::process::id()
         ));
         fs::write(&path, b"payload-integrity-check").unwrap();
@@ -390,7 +390,7 @@ mod tests {
     fn build_id_vector_matches_cpp_contract() {
         assert_eq!(
             crate::constants::fnv1a64_build_id("v2.7.2-524-abcdef0-release"),
-            0x73a0a01676f393be
+            0x8b7c0b841ac5b6cd
         );
     }
 }

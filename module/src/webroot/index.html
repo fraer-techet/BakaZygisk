@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="NyaZygisk runtime status, active modules, app exclusion, and settings.">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F5F8">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D1015">
-  <title>NyaZygisk</title>
+  <meta name="description" content="BakaZygisk runtime status, active modules, app exclusion, and settings.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FEF7FF">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141218">
+  <title>BakaZygisk</title>
   <link rel="stylesheet" href="/internal/insets.css">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -15,20 +15,18 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="logo" aria-hidden="true">
-          <svg viewBox="0 0 28 28">
-            <path class="logo-fill" d="M5.5 22.5V10.4c0-.6.2-1.1.5-1.6L8.2 5.4c.5-.8 1.7-.7 2 .2l1.3 3.2h5l1.3-3.2c.4-.9 1.6-1 2-.2l2.2 3.4c.3.5.5 1 .5 1.6v12.1c0 1.1-.9 2-2 2h-13c-1.1 0-2-.9-2-2z"/>
-            <circle class="logo-eye" cx="11" cy="15.2" r="1.35"/>
-            <circle class="logo-eye" cx="17" cy="15.2" r="1.35"/>
-            <path class="logo-mouth" d="M12.6 18.4c.7.7 2.1.7 2.8 0"/>
+          <svg viewBox="0 0 48 48">
+            <path class="logo-mark" d="M10.5 12h10.2c6.2 0 10.6 3.4 10.6 8.7 0 3-1.5 5.3-4.1 6.7 3.4 1.2 5.5 3.9 5.5 7.5 0 5.4-4.5 8.9-11.3 8.9H10.5V12zm7.9 6.8v6.1h3c2 0 3.2-1.2 3.2-3.1 0-1.8-1.2-3-3.2-3h-3zm0 12.6v6.6h3.6c2.1 0 3.4-1.3 3.4-3.3 0-2.1-1.3-3.3-3.4-3.3h-3.6z"/>
+            <path class="logo-spark" d="M38 3.5l1.3 3.7 3.7 1.3-3.7 1.3L38 13.5l-1.3-3.7L33 8.5l3.7-1.3L38 3.5z"/>
           </svg>
         </div>
         <div class="brand-text">
-          <h1 class="title">NyaZygisk</h1>
+          <h1 class="title">BakaZygisk</h1>
           <span class="subtitle mono" id="v-subtitle">-</span>
         </div>
       </div>
       <button id="btn-reload" class="icon-button" type="button" data-i18n-aria="reload" aria-label="Reload">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.4-5.9"/><path d="M20.5 4v6h-6"/></svg>
       </button>
     </div>
   </header>
@@ -68,49 +66,78 @@
         <p class="hero-note mono" id="v-stop-reason" hidden></p>
       </section>
 
-      <section class="card card-cat-ears" aria-labelledby="h-env">
-        <svg class="cat-ears" viewBox="0 0 56 16" aria-hidden="true">
-          <path class="ear-fill" d="M2 16 L7.5 3.5 C8.4 1.6 10.9 1.6 12.1 3.3 L18.5 12.5 H37.5 L43.9 3.3 C45.1 1.6 47.6 1.6 48.5 3.5 L54 16 Z"/>
-          <path class="ear-stroke" d="M2 15.2 L7.5 3.5 C8.4 1.6 10.9 1.6 12.1 3.3 L18.5 12.5 H37.5 L43.9 3.3 C45.1 1.6 47.6 1.6 48.5 3.5 L54 15.2"/>
-          <path class="ear-inner" d="M7.6 13.5 L9.8 7.4 C10.2 6.5 11.4 6.5 12 7.3 L15 12.2 Z"/>
-          <path class="ear-inner" d="M48.4 13.5 L46.2 7.4 C45.8 6.5 44.6 6.5 44 7.3 L41 12.2 Z"/>
-        </svg>
+      <section class="card env-card" aria-labelledby="h-env">
         <div class="card-head">
-          <h2 class="card-title" id="h-env" data-i18n="info">Device &amp; environment</h2>
-          <button id="btn-copy-diag" class="chip-button" type="button">
+          <div class="card-head-left">
+            <span class="card-icon tone-secondary" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>
+            </span>
+            <h2 class="card-title" id="h-env" data-i18n="info">Device &amp; environment</h2>
+          </div>
+          <button id="btn-copy-diag" class="chip-button" type="button" data-i18n-aria="copy_diag" aria-label="Diagnostics">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span data-i18n="copy_diag">Diagnostics</span>
+            <span class="chip-label" data-i18n="copy_diag">Diagnostics</span>
           </button>
         </div>
         <div class="tiles">
           <div class="tile wide">
-            <span class="tile-label" data-i18n="root">Root</span>
+            <div class="tile-head">
+              <span class="tile-icon tone-primary" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-3z"/><circle cx="12" cy="11" r="1.6"/><path d="M8.7 16.3c.7-1.6 1.9-2.4 3.3-2.4s2.6.8 3.3 2.4"/></svg>
+              </span>
+              <span class="tile-label" data-i18n="root">Root</span>
+            </div>
             <span class="tile-value" id="v-root">-</span>
           </div>
           <div class="tile wide" id="t-rom" hidden>
-            <span class="tile-label" data-i18n="rom">System</span>
+            <div class="tile-head">
+              <span class="tile-icon tone-secondary" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M9.5 6.5h5"/></svg>
+              </span>
+              <span class="tile-label" data-i18n="rom">System</span>
+            </div>
             <span class="tile-value" id="v-rom">-</span>
           </div>
           <div class="tile wide">
-            <span class="tile-label" data-i18n="kernel">Kernel</span>
+            <div class="tile-head">
+              <span class="tile-icon tone-tertiary" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/><rect x="10" y="10" width="4" height="4" rx="1.5"/></svg>
+              </span>
+              <span class="tile-label" data-i18n="kernel">Kernel</span>
+            </div>
             <span class="tile-value mono selectable" id="v-kernel">-</span>
           </div>
           <div class="tile">
-            <span class="tile-label" data-i18n="sdk">Android SDK</span>
+            <div class="tile-head">
+              <span class="tile-icon tone-primary" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 10.5h10v6.5a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 7 17v-6.5z"/><path d="M9 10.5L7.6 7.8M15 10.5l1.4-2.7"/><circle cx="9.7" cy="13" r=".55" fill="currentColor" stroke="none"/><circle cx="14.3" cy="13" r=".55" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <span class="tile-label" data-i18n="sdk">Android SDK</span>
+            </div>
             <span class="tile-value" id="v-sdk">-</span>
           </div>
           <div class="tile">
-            <span class="tile-label" data-i18n="abi">ABI</span>
+            <div class="tile-head">
+              <span class="tile-icon tone-secondary" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3l8.5 4.5L12 12 3.5 7.5 12 3z"/><path d="M4.5 12L12 16l7.5-4"/><path d="M4.5 16.5L12 20.5l7.5-4"/></svg>
+              </span>
+              <span class="tile-label" data-i18n="abi">ABI</span>
+            </div>
             <span class="tile-value mono" id="v-abi">-</span>
           </div>
         </div>
       </section>
 
-      <section class="card" aria-labelledby="h-modules">
+      <section class="card modules-card" aria-labelledby="h-modules">
         <div class="card-head">
           <div class="card-head-left">
-            <h2 class="card-title" id="h-modules" data-i18n="modules">Active modules</h2>
-            <span class="meta-summary" id="v-modules-summary" hidden></span>
+            <span class="card-icon tone-primary" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l8.5 4.5L12 12 3.5 7.5 12 3z"/><path d="M4.5 12L12 16l7.5-4"/><path d="M4.5 16.5L12 20.5l7.5-4"/></svg>
+            </span>
+            <div class="card-title-block">
+              <h2 class="card-title" id="h-modules" data-i18n="modules">Active modules</h2>
+              <span class="meta-summary" id="v-modules-summary" hidden></span>
+            </div>
           </div>
           <span class="count" id="v-modules-count">0</span>
         </div>
@@ -127,6 +154,9 @@
 
       <section class="card flush">
         <label class="row toggle-row" for="exclude-unmount">
+          <span class="row-icon tone-tertiary" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.2A10.6 10.6 0 0 1 12 5c5 0 8.5 4.5 9.5 7-.34.85-.96 1.96-1.84 3.06"/><path d="M6.3 6.9C4.5 8.2 3.3 10 2.5 12c1 2.5 4.5 7 9.5 7 1.5 0 2.8-.4 4-1"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
           <span class="row-text">
             <span class="strong" data-i18n="exclude_unmount">Unmount for excluded apps</span>
             <span class="hint" data-i18n="exclude_unmount_hint">Hide module mounts via clean namespace for excluded apps; overrides the root manager's DenyList / default unmount setting.</span>
@@ -145,7 +175,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
           </button>
         </label>
-        <div class="segmented wide" id="app-filter" role="group">
+        <div class="segmented wide" id="app-filter" role="group" data-i18n-aria="user_apps" aria-label="User apps">
           <button type="button" data-filter="all"></button>
           <button type="button" data-filter="excluded"></button>
         </div>
@@ -168,6 +198,9 @@
           <h3 class="card-title" id="h-runtime" data-i18n="section_runtime">Runtime &amp; hiding</h3>
         </div>
         <label class="row toggle-row" for="anonymous-memory">
+          <span class="row-icon tone-primary" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9.5 3v3M14.5 3v3M9.5 18v3M14.5 18v3M3 9.5h3M3 14.5h3M18 9.5h3M18 14.5h3"/><path d="M9.5 12h5"/></svg>
+          </span>
           <span class="row-text">
             <span class="strong" data-i18n="anonymous_memory">Anonymous memory</span>
             <span class="hint" data-i18n="anonymous_memory_hint">Convert module mappings to anonymous memory after specialization (takes effect after reboot; disable if stability issues occur)</span>
@@ -176,6 +209,9 @@
           <span class="switch" aria-hidden="true"></span>
         </label>
         <label class="row toggle-row" for="custom-linker">
+          <span class="row-icon tone-tertiary" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5"/><path d="M15 7l5 5-5 5"/></svg>
+          </span>
           <span class="row-text">
             <span class="row-title-inline">
               <span class="strong" data-i18n="custom_linker">Custom linker</span>
@@ -187,6 +223,9 @@
           <span class="switch" aria-hidden="true"></span>
         </label>
         <label class="row toggle-row" for="init-agent">
+          <span class="row-icon tone-secondary" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="5.5" cy="6" r="2"/><circle cx="18.5" cy="18" r="2"/><path d="M7.5 6h5a3 3 0 0 1 3 3v7"/><path d="M5.5 8v4a3 3 0 0 0 3 3h8"/></svg>
+          </span>
           <span class="row-text">
             <span class="strong" data-i18n="init_agent">Init lifecycle bridge</span>
             <span class="hint" data-i18n="init_agent_hint">Monitor init exec* via socket bridge with pidfd tracking (default; disable to fall back to ptrace on next reboot)</span>
@@ -195,14 +234,19 @@
           <span class="switch" aria-hidden="true"></span>
         </label>
         <div class="row setting-row stacked">
-          <span class="row-text">
-            <span class="strong" id="plt-engine-label" data-i18n="plt_engine">PLT hook engine</span>
-            <span class="hint" data-i18n="plt_engine_hint">PLT/GOT hook backend for ZN modules (takes effect after reboot)</span>
-          </span>
+          <div class="setting-head">
+            <span class="row-icon tone-primary" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 7h8"/><path d="M17 7h3"/><circle cx="14.5" cy="7" r="2.5"/><path d="M4 17h3"/><path d="M12 17h8"/><circle cx="9.5" cy="17" r="2.5"/><path d="M4 12h2"/><path d="M11 12h9"/><circle cx="8.5" cy="12" r="2.5"/></svg>
+            </span>
+            <span class="row-text">
+              <span class="strong" id="plt-engine-label" data-i18n="plt_engine">PLT hook engine</span>
+              <span class="hint" data-i18n="plt_engine_hint">PLT/GOT hook backend for ZN modules (takes effect after reboot)</span>
+            </span>
+          </div>
           <div class="segmented wide-3" id="plt-engine-select" role="group" aria-labelledby="plt-engine-label">
-            <button type="button" data-engine="yukiplt">YukiPLT</button>
-            <button type="button" data-engine="bytehook">ByteHook</button>
-            <button type="button" data-engine="lsplt">LSPlt</button>
+            <button type="button" data-engine="yukiplt" aria-pressed="true">YukiPLT</button>
+            <button type="button" data-engine="bytehook" aria-pressed="false">ByteHook</button>
+            <button type="button" data-engine="lsplt" aria-pressed="false">LSPlt</button>
           </div>
         </div>
       </section>
@@ -211,8 +255,8 @@
         <div class="card-section-head">
           <h3 class="card-title" id="h-prefs" data-i18n="section_preferences">Preferences</h3>
         </div>
-        <button id="btn-lang" class="row action-row" type="button" aria-haspopup="dialog" aria-controls="lang-modal">
-          <span class="row-icon icon-lang" aria-hidden="true">
+        <button id="btn-lang" class="row action-row" type="button" aria-haspopup="dialog" aria-controls="lang-modal" aria-expanded="false">
+          <span class="row-icon tone-secondary" aria-hidden="true">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
           </span>
           <span class="row-text">
@@ -228,7 +272,7 @@
           <h3 class="card-title" id="h-diag" data-i18n="section_diagnostics">Diagnostics</h3>
         </div>
         <button id="btn-copy-diag-settings" class="row action-row" type="button">
-          <span class="row-icon icon-diag" aria-hidden="true">
+          <span class="row-icon tone-primary" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </span>
           <span class="row-text">
@@ -244,41 +288,41 @@
           <h3 class="card-title" id="h-community" data-i18n="section_community">Community &amp; about</h3>
         </div>
         <div class="link-row-wrap">
-          <button id="btn-telegram" class="row action-row" type="button" data-url="https://t.me/nyazygisk">
-            <span class="row-icon icon-telegram" aria-hidden="true">
+          <button id="btn-telegram" class="row action-row" type="button" data-url="https://t.me/bakazygisk">
+            <span class="row-icon tone-primary" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M21.5 4.5L2.8 11.7c-1.1.4-1.1 1.6-.1 2l4.7 1.6 1.8 5.4c.3.8 1.3 1 1.9.4l2.7-2.7 4.7 3.4c.8.6 1.9.1 2.1-.9L22.9 6c.2-1.1-.4-1.9-1.4-1.5z"/><path d="M7.4 15.3L18.2 8.4"/></svg>
             </span>
             <span class="row-text">
               <span class="strong" data-i18n="telegram_channel">Telegram Channel</span>
-              <span class="hint mono">t.me/nyazygisk</span>
+              <span class="hint mono">t.me/bakazygisk</span>
               <span class="hint" data-i18n="telegram_hint">Releases, announcements, and community updates</span>
             </span>
             <svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
           </button>
-          <button id="btn-copy-telegram" class="row-copy-btn" type="button" data-copy-url="https://t.me/nyazygisk" data-i18n-aria="copy_link" aria-label="Copy link">
+          <button id="btn-copy-telegram" class="row-copy-btn" type="button" data-copy-url="https://t.me/bakazygisk" data-i18n-aria="copy_link" aria-label="Copy link">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </button>
         </div>
         <div class="link-row-wrap">
-          <button id="btn-github" class="row action-row" type="button" data-url="https://github.com/HSSkyBoy/NyaZygisk">
-            <span class="row-icon icon-github" aria-hidden="true">
+          <button id="btn-github" class="row action-row" type="button" data-url="https://github.com/fraer-techet/BakaZygisk">
+            <span class="row-icon tone-secondary" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
             </span>
             <span class="row-text">
               <span class="strong" data-i18n="github_repo">GitHub Repository</span>
-              <span class="hint mono">HSSkyBoy/NyaZygisk</span>
+              <span class="hint mono">fraer-techet/BakaZygisk</span>
               <span class="hint" data-i18n="github_hint">Open-source code (GPL-3.0) and issue tracker</span>
             </span>
             <svg class="row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
           </button>
-          <button id="btn-copy-github" class="row-copy-btn" type="button" data-copy-url="https://github.com/HSSkyBoy/NyaZygisk" data-i18n-aria="copy_link" aria-label="Copy link">
+          <button id="btn-copy-github" class="row-copy-btn" type="button" data-copy-url="https://github.com/fraer-techet/BakaZygisk" data-i18n-aria="copy_link" aria-label="Copy link">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           </button>
         </div>
       </section>
 
       <footer class="about-foot">
-        <span id="v-about-version" class="mono">NyaZygisk</span>
+        <span id="v-about-version" class="mono">BakaZygisk</span>
         <span aria-hidden="true">·</span>
         <span>GPL-3.0</span>
         <span aria-hidden="true">·</span>
@@ -291,20 +335,23 @@
     <div class="tabbar-inner">
       <button type="button" data-tab="overview">
         <span class="tab-pill">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-3z"/><path d="M9 12.2l2 2 4-4"/></svg>
+          <svg class="tab-icon tab-icon-outline" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.7-7 10-3.8-1.3-7-5-7-10V6l7-3z"/><path d="M9 12.2l2 2 4-4"/></svg>
+          <svg class="tab-icon tab-icon-filled" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 2.5l7.5 3.2V11c0 5.2-3.3 9-7.5 10.5C7.8 20 4.5 16.2 4.5 11V5.7L12 2.5z"/><path fill="none" stroke="var(--secondary-container)" stroke-width="2" d="M9 12.2l2 2 4-4"/></svg>
         </span>
         <span class="tab-label" data-i18n="tab_overview">Overview</span>
       </button>
       <button type="button" data-tab="apps">
         <span class="tab-pill">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M14 17.5h7"/></svg>
+          <svg class="tab-icon tab-icon-outline" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+          <svg class="tab-icon tab-icon-filled" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" stroke="none"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" stroke="none"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" stroke="none"/><rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" stroke="none"/></svg>
           <span class="tab-badge" id="v-excluded-count" hidden>0</span>
         </span>
         <span class="tab-label" data-i18n="tab_apps">Exclusion</span>
       </button>
       <button type="button" data-tab="settings">
         <span class="tab-pill">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9"/><path d="M17 6h3"/><circle cx="15" cy="6" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 18h11"/><path d="M19 18h1"/><circle cx="17" cy="18" r="2"/></svg>
+          <svg class="tab-icon tab-icon-outline" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8"/><path d="M17 7h3"/><circle cx="14.5" cy="7" r="2.5"/><path d="M4 17h3"/><path d="M12 17h8"/><circle cx="9.5" cy="17" r="2.5"/><path d="M4 12h2"/><path d="M11 12h9"/><circle cx="8.5" cy="12" r="2.5"/></svg>
+          <svg class="tab-icon tab-icon-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h8"/><path d="M17 7h3"/><circle cx="14.5" cy="7" r="2.5" fill="currentColor"/><path d="M4 17h3"/><path d="M12 17h8"/><circle cx="9.5" cy="17" r="2.5" fill="currentColor"/><path d="M4 12h2"/><path d="M11 12h9"/><circle cx="8.5" cy="12" r="2.5" fill="currentColor"/></svg>
         </span>
         <span class="tab-label" data-i18n="tab_settings">Settings</span>
       </button>
@@ -314,14 +361,14 @@
   <div id="lang-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title" hidden>
     <div class="modal-backdrop" data-close-modal="true"></div>
     <div class="modal-card">
-      <svg class="cat-ears" viewBox="0 0 56 16" aria-hidden="true">
-        <path class="ear-fill" d="M2 16 L7.5 3.5 C8.4 1.6 10.9 1.6 12.1 3.3 L18.5 12.5 H37.5 L43.9 3.3 C45.1 1.6 47.6 1.6 48.5 3.5 L54 16 Z"/>
-        <path class="ear-stroke" d="M2 15.2 L7.5 3.5 C8.4 1.6 10.9 1.6 12.1 3.3 L18.5 12.5 H37.5 L43.9 3.3 C45.1 1.6 47.6 1.6 48.5 3.5 L54 15.2"/>
-        <path class="ear-inner" d="M7.6 13.5 L9.8 7.4 C10.2 6.5 11.4 6.5 12 7.3 L15 12.2 Z"/>
-        <path class="ear-inner" d="M48.4 13.5 L46.2 7.4 C45.8 6.5 44.6 6.5 44 7.3 L41 12.2 Z"/>
-      </svg>
+      <div class="modal-handle" aria-hidden="true"></div>
       <div class="modal-head">
-        <h3 class="modal-title" id="lang-modal-title" data-i18n="lang_choose">Choose language</h3>
+        <div class="modal-heading">
+          <span class="modal-icon tone-secondary" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+          </span>
+          <h3 class="modal-title" id="lang-modal-title" data-i18n="lang_choose">Choose language</h3>
+        </div>
         <button id="btn-lang-close" class="modal-close" type="button" data-i18n-aria="close" aria-label="Close">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
         </button>

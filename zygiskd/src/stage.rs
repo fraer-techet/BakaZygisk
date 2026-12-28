@@ -756,7 +756,7 @@ fn stage_post_mount(work_dir: &Path) -> i32 {
     if find_zygotes().is_empty() {
         return 0;
     }
-    log::info!("post-mount: system already running, arming NyaZygisk");
+    log::info!("post-mount: system already running, arming BakaZygisk");
     let Some(result) = ctl::send_rearm_command(work_dir, true) else {
         log::error!("post-mount: no monitor answered, injection not armed");
         return 1;
@@ -800,7 +800,7 @@ fn stage_hotinstall(moddir: &Path, work_dir: &Path) -> i32 {
     println!("- Starting the new monitor");
     let _ = io::stdout().flush();
     if !bootstrap_monitor(moddir, work_dir) {
-        println!("! Failed to start the new monitor, NyaZygisk will start on the next boot");
+        println!("! Failed to start the new monitor, BakaZygisk will start on the next boot");
         return 1;
     }
 
@@ -812,14 +812,14 @@ fn stage_hotinstall(moddir: &Path, work_dir: &Path) -> i32 {
             0
         }
         _ => {
-            println!("! The new monitor did not answer, NyaZygisk will start on the next boot");
+            println!("! The new monitor did not answer, BakaZygisk will start on the next boot");
             1
         }
     }
 }
 
 fn stage_late_load(moddir: &Path, work_dir: &Path) -> i32 {
-    log::info!("late-load: bootstrapping NyaZygisk on a running system");
+    log::info!("late-load: bootstrapping BakaZygisk on a running system");
     if !bootstrap_monitor(moddir, work_dir) {
         return 1;
     }
@@ -955,7 +955,7 @@ mod tests {
     #[test]
     fn read_monitor_lock_identity_reads_file_and_rejects_symlink() {
         let dir = env::temp_dir().join(format!(
-            "nyazygisk_monitor_lock_id_test_{}",
+            "bakazygisk_monitor_lock_id_test_{}",
             std::process::id()
         ));
         let _ = fs::remove_dir_all(&dir);
@@ -984,7 +984,7 @@ mod tests {
 
     #[test]
     fn install_lib_sets_expected_modes() {
-        let base = env::temp_dir().join(format!("nyazygisk_install_lib_test_{}", std::process::id()));
+        let base = env::temp_dir().join(format!("bakazygisk_install_lib_test_{}", std::process::id()));
         let _ = fs::remove_dir_all(&base);
         let src_dir = base.join("src");
         let dst_dir = base.join("dst/lib64");

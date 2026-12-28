@@ -19,7 +19,7 @@ if [ "$BOOTMODE" ] && [ "$APATCH" ]; then
   if [ "$(which magisk)" ]; then
     ui_print "*********************************************************"
     ui_print "! Multiple root implementation is NOT supported!"
-    ui_print "! Please uninstall Magisk before installing NyaZygisk"
+    ui_print "! Please uninstall Magisk before installing BakaZygisk"
     abort    "*********************************************************"
   fi
 elif [ "$BOOTMODE" ] && [ "$KSU" ]; then
@@ -45,7 +45,7 @@ elif [ "$BOOTMODE" ] && [ "$KSU" ]; then
   if [ "$(which magisk)" ]; then
     ui_print "*********************************************************"
     ui_print "! Multiple root implementation is NOT supported!"
-    ui_print "! Please uninstall Magisk before installing NyaZygisk"
+    ui_print "! Please uninstall Magisk before installing BakaZygisk"
     abort    "*********************************************************"
   fi
 elif [ "$BOOTMODE" ] && [ "$MAGISK_VER_CODE" ]; then
@@ -64,7 +64,7 @@ else
 fi
 
 VERSION=$(grep_prop version "${TMPDIR}/module.prop")
-ui_print "- Installing NyaZygisk $VERSION"
+ui_print "- Installing BakaZygisk $VERSION"
 
 # check android
 if ! [ "$API" -ge 25 ] 2>/dev/null; then
@@ -144,7 +144,7 @@ if [ -f "$WORK_DIR/spoof.prop" ]; then
   chown root:root "$WORK_DIR/spoof.prop"
 fi
 
-# Remove runtime directories left by older NyaZygisk versions.
+# Remove runtime directories left by older BakaZygisk versions.
 if [ -f "$MODPATH/cleanup.sh" ]; then
   sh "$MODPATH/cleanup.sh"
 fi
@@ -220,7 +220,7 @@ if [ "$HUAWEI_MAPLE_ENABLED" = "1" ]; then
 fi
 
 # Only hot-install on a temp-root (KSU_LATE_LOAD=1) fresh install where no previous
-# NyaZygisk session is running and no system.prop needs a boot stage. Any in-place
+# BakaZygisk session is running and no system.prop needs a boot stage. Any in-place
 # upgrade or persistent-root install requires a reboot so a fresh zygote maps the new
 # libzygisk.so cleanly alongside the new monitor and daemon.
 if [ "$KSU" ] && [ "$KSU_LATE_LOAD" = "1" ] && [ ! -d "/data/adb/modules/$MODID" ] && [ ! -f "$MODPATH/system.prop" ]; then

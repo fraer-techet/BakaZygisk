@@ -370,7 +370,7 @@ mod tests {
 
     #[test]
     fn parses_zn_targets_skips_disabled_and_resolves_symlinks() {
-        let root = std::env::temp_dir().join(format!("nya_zn_cfg_test_{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("baka_zn_cfg_test_{}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
         let mods = root.join("modules");
         let apex_real = root.join("apex_com.android.art@3500/bin");
@@ -434,7 +434,7 @@ mod tests {
     #[test]
     fn multi_target_lines_and_zygote_bitness_disambiguation() {
         let root = std::env::temp_dir().join(format!(
-            "nya_zn_multi_target_test_{}",
+            "baka_zn_multi_target_test_{}",
             std::process::id()
         ));
         let _ = fs::remove_dir_all(&root);

@@ -610,7 +610,7 @@ fn umount_fallback_reason() -> Option<&'static str> {
 
 /// Toggles KernelSU's in-kernel per-app module unmount (`kernel_umount`).
 ///
-/// On Android <= 16 (API <= 36) without an unmanaged 32-bit Zygote, NyaZygisk handles
+/// On Android <= 16 (API <= 36) without an unmanaged 32-bit Zygote, BakaZygisk handles
 /// mount cleanup for all `app_process` children via its Clean mount namespace
 /// (`setns(CLONE_NEWNS)`), so KernelSU's in-kernel `kernel_umount` is turned off to avoid
 /// out-of-step or double unmounts.
@@ -893,7 +893,7 @@ mod tests {
     #[test]
     fn detects_zygote_next_binary_presence() {
         let base = std::env::temp_dir().join(format!(
-            "nyazygisk_zygote_next_test_{}",
+            "bakazygisk_zygote_next_test_{}",
             std::process::id()
         ));
         let _ = fs::remove_dir_all(&base);

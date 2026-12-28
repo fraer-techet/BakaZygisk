@@ -102,11 +102,11 @@ size_t GetTmpPath(char* out, size_t out_cap);
 
 int Connect(uint8_t retry);
 
-// 64-bit domain-separated FNV-1a build ID: hashes "nyabld" || '\0' || version.
+// 64-bit domain-separated FNV-1a build ID: hashes "bakabld" || '\0' || version.
 // Must match constants::fnv1a64_build_id in zygiskd/src/constants.rs bit-for-bit.
 constexpr uint64_t Fnv1a64BuildId(std::string_view version) noexcept {
     uint64_t hash = 0xcbf29ce484222325ULL;
-    constexpr std::string_view kDomain = "nyabld";
+    constexpr std::string_view kDomain = "bakabld";
     for (const char c : kDomain) {
         hash ^= static_cast<unsigned char>(c);
         hash *= 0x100000001b3ULL;

@@ -1,9 +1,9 @@
 // src/mount.rs
 
-//! Manages the isolated `Clean` mount namespace for the NyaZygisk daemon.
+//! Manages the isolated `Clean` mount namespace for the BakaZygisk daemon.
 //!
 //! Instead of detaching root/module mounts directly inside `zygote` (and keeping a
-//! separate `Root` namespace to rescue non-denylist apps), NyaZygisk leaves `zygote`'s
+//! separate `Root` namespace to rescue non-denylist apps), BakaZygisk leaves `zygote`'s
 //! own mount table untouched and maintains a single private `Clean` mount namespace
 //! held alive by a persistent `nsdaemon` child process.
 //!

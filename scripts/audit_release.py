@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated Release binary and ZIP integrity audit for NyaZygisk.
+"""Automated Release binary and ZIP integrity audit for BakaZygisk.
 
 Verifies:
 1. Every packaged file in a Release ZIP (or unpacked artifact dir) has a valid `.sha256` sidecar.
@@ -308,7 +308,7 @@ def audit_release_dir(root: Path, readelf: str, skip_sha256: bool) -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Audit a NyaZygisk Release ZIP or unpacked artifact directory.")
+    parser = argparse.ArgumentParser(description="Audit a BakaZygisk Release ZIP or unpacked artifact directory.")
     parser.add_argument("target", help="Path to Release ZIP or unpacked artifact directory")
     parser.add_argument("--readelf", default=None, help="Explicit path to llvm-readelf / readelf")
     parser.add_argument("--skip-sha256", action="store_true", help="Skip .sha256 sidecar verification")
@@ -319,7 +319,7 @@ def main() -> int:
 
     target = Path(args.target)
     if target.is_file() and zipfile.is_zipfile(target):
-        with tempfile.TemporaryDirectory(prefix="nyazygisk_audit_") as tmp_dir:
+        with tempfile.TemporaryDirectory(prefix="bakazygisk_audit_") as tmp_dir:
             root = Path(tmp_dir)
             with zipfile.ZipFile(target, "r") as zf:
                 zf.extractall(root)

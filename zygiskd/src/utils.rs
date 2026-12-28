@@ -1217,7 +1217,7 @@ mod tests {
         assert_eq!(parse_salt_content("missing-colon\n"), None);
         assert_eq!(parse_salt_content(""), None);
 
-        let dir = std::env::temp_dir().join(format!("nyazygisk_salt_test_{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("bakazygisk_salt_test_{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
 
@@ -1263,7 +1263,7 @@ mod tests {
     #[test]
     fn sockcreate_clear_writes_newline_and_guard_resets_on_early_exit() {
         let dir = std::env::temp_dir().join(format!(
-            "nyazygisk_utils_sockcreate_test_{}",
+            "bakazygisk_utils_sockcreate_test_{}",
             std::process::id()
         ));
         let _ = fs::remove_dir_all(&dir);

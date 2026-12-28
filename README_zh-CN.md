@@ -1,13 +1,14 @@
 <div align="center">
 
-# NyaZygisk
+# BakaZygisk
 
 **面向 APatch、KernelSU 与 Magisk 的开源 Zygisk 实现**
 
-[![Release](https://img.shields.io/github/v/release/HSSkyBoy/NyaZygisk?label=Release&logo=github)](https://github.com/HSSkyBoy/NyaZygisk/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/HSSkyBoy/NyaZygisk/total?label=Downloads)](https://github.com/HSSkyBoy/NyaZygisk/releases)
-[![License](https://img.shields.io/github/license/HSSkyBoy/NyaZygisk?logo=gnu)](LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-%40NyaZygisk-blue?logo=telegram)](https://t.me/nyazygisk)
+[![Release](https://img.shields.io/github/v/release/fraer-techet/BakaZygisk?label=Release&logo=github)](https://github.com/fraer-techet/BakaZygisk/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/fraer-techet/BakaZygisk/total?label=Downloads)](https://github.com/fraer-techet/BakaZygisk/releases)
+[![License](https://img.shields.io/github/license/fraer-techet/BakaZygisk?logo=gnu)](LICENSE)
+[![Fork of NyaZygisk](https://img.shields.io/badge/fork%20of-NyaZygisk-6750A4?logo=github)](https://github.com/HSSkyBoy/NyaZygisk)
+[![Telegram](https://img.shields.io/badge/Telegram-%40BakaZygisk-blue?logo=telegram)](https://t.me/bakazygisk)
 
 [特性](#特性) · [工作原理](#工作原理) · [兼容性](#兼容性) · [安装](#安装) · [使用指南](#使用指南) · [配置参考](#配置参考) · [常见问题](#常见问题) · [构建](#构建)
 
@@ -17,7 +18,7 @@
 
 ---
 
-NyaZygisk 是面向 APatch、KernelSU 与 Magisk 的开源 Zygisk 实现，分叉自 [JingMatrix/NeoZygisk](https://github.com/JingMatrix/NeoZygisk) 并独立维护。它在一个 GPL-3.0 模块内同时提供传统 Zygisk、Zygisk Next 与 HyperOS Runtime 三套接口，让现有模块不需要叠装多个加载器就能运行。
+BakaZygisk 是 [NyaZygisk](https://github.com/HSSkyBoy/NyaZygisk) 的独立分支，而 NyaZygisk 本身基于 [JingMatrix/NeoZygisk](https://github.com/JingMatrix/NeoZygisk)。它在一个 GPL-3.0 模块内同时提供传统 Zygisk、Zygisk Next 与 HyperOS Runtime 三套接口，让现有模块不需要叠装多个加载器就能运行。
 
 除了兼容性，项目的另一个重点是减少注入留下的痕迹：默认不长期追踪 `init` 进程，挂载隐藏不在 Zygote 内部执行卸载操作，模块卸载后会主动清理残留。这些处理大多在后台自动完成，安装后不需要额外设置。
 
@@ -37,7 +38,7 @@ NyaZygisk 是面向 APatch、KernelSU 与 Magisk 的开源 Zygisk 实现，分�
 
 ### Zygisk Next 模块能力
 
-针对 `zn_modules.txt` 模块，NyaZygisk 提供了完整的 Hook 与符号解析支持。
+针对 `zn_modules.txt` 模块，BakaZygisk 提供了完整的 Hook 与符号解析支持。
 
 - **链式 inline Hook**：多个模块可以 Hook 同一个目标函数而不互相覆盖。`arm64`、`arm`、`x86_64` 使用 [Dobby](https://github.com/LSPosed/Dobby)，`riscv64` 使用 [rv64hook](https://github.com/eirv/riscv64-inline-hook)。
 - **可切换的 PLT/GOT Hook 引擎**：在 `arm64`、`arm`、`x86_64` 上默认使用 [YukiPLT](https://github.com/Rouyashiki/YukiPLT)，以原子操作改写表项并立即恢复 RELRO 只读保护（单个目标失败时自动回退至 LSPlt）；个别模块出现兼容性问题时，可以在 WebUI 中改用 [ByteHook](https://github.com/bytedance/bhook) 或加固版 [LSPlt](https://github.com/HSSkyBoy/LSPlt)。`riscv64` 平台的 PLT/GOT Hook 一律使用 LSPlt。
@@ -46,14 +47,14 @@ NyaZygisk 是面向 APatch、KernelSU 与 Magisk 的开源 Zygisk 实现，分�
 
 ### 不止于 Zygote
 
-有些功能需要进入并非从 Zygote 分裂出来的进程，NyaZygisk 为此提供两条路径。
+有些功能需要进入并非从 Zygote 分裂出来的进程，BakaZygisk 为此提供两条路径。
 
 - **原生服务注入**：按 `zn_modules.txt` 中的 `name=` 或 `path=` 规则，按需注入由 `init` 启动的原生服务，例如 `artd`、lazy HAL 与系统守护进程，并能解析 APEX 中的符号链接路径。
 - **HyperOS 支持**：为 `hyos_spawner` 提供应用回调与代理 Companion 连接。
 
 ### 低痕迹监控与注入
 
-传统做法是让监控进程一直用 `ptrace` 附加在 `init` 上，这会在 `/proc/1/status` 中留下非零的 `TracerPid`。NyaZygisk 默认改用一个常驻的轻量桥接库 `libsys_bridge.so`，通过改写 `init` 的 PLT/GOT 表项得知进程启动，再用 `pidfd_open` 与 `epoll` 追踪 Zygote 退出（Linux 5.3+，更旧内核自动退回定时轮询检测）。
+传统做法是让监控进程一直用 `ptrace` 附加在 `init` 上，这会在 `/proc/1/status` 中留下非零的 `TracerPid`。BakaZygisk 默认改用一个常驻的轻量桥接库 `libsys_bridge.so`，通过改写 `init` 的 PLT/GOT 表项得知进程启动，再用 `pidfd_open` 与 `epoll` 追踪 Zygote 退出（Linux 5.3+，更旧内核自动退回定时轮询检测）。
 
 - 日常运行时 PID 1 保持 `TracerPid: 0`。
 - 不修改 `libc.so` 的代码页，也不 Hook PID 1 的 `wait*` 调用。
@@ -82,7 +83,7 @@ NyaZygisk 是面向 APatch、KernelSU 与 Magisk 的开源 Zygisk 实现，分�
 
 ### CleanNs 挂载隐藏
 
-Root 与模块通常通过挂载覆盖系统文件，应用可以读取挂载信息来发现它们。NyaZygisk 不是在应用进程里逐个卸载，而是预先准备一份干净的挂载命名空间，让目标应用直接切换进去。
+Root 与模块通常通过挂载覆盖系统文件，应用可以读取挂载信息来发现它们。BakaZygisk 不是在应用进程里逐个卸载，而是预先准备一份干净的挂载命名空间，让目标应用直接切换进去。
 
 - 常驻的 `nsdaemon` 维护参考命名空间，意外退出后会自动拉起。
 - 目标应用特化时通过 `setns()` 切入；只有当子 Zygote（`app_zygote` 或 `webview_zygote`）持有冲突的已打开文件时才会跳过。
@@ -91,7 +92,7 @@ Root 与模块通常通过挂载覆盖系统文件，应用可以读取挂载信
 
 ### 离线 WebUI
 
-日常操作不需要终端。WebUI 随模块打包，离线可用，支持浅色与深色主题，并通过 `locales/*.json` 提供 13 种语言（支持跟随系统或在语言弹窗中切换）。
+日常操作不需要终端。WebUI 随模块打包，离线可用，采用 Material You（Pixel）风格的设计并支持浅色与深色主题，同时通过 `locales/*.json` 提供 13 种语言（支持跟随系统或在语言弹窗中切换）。
 
 | 分页 | 内容 |
 | :--- | :--- |
@@ -135,7 +136,7 @@ flowchart TD
 | Magisk | 26400 及以上，并关闭内置 Zygisk |
 | 厂商运行时 | 小米 HyperOS `hyos_spawner` |
 
-> **关于 32 位应用**：在 64 位设备上，NyaZygisk 只注入 64 位 Zygote，因此 32 位应用不会加载任何 Zygisk 模块。`armeabi-v7a` 版本用于纯 32 位设备。
+> **关于 32 位应用**：在 64 位设备上，BakaZygisk 只注入 64 位 Zygote，因此 32 位应用不会加载任何 Zygisk 模块。`armeabi-v7a` 版本用于纯 32 位设备。
 
 ## 安装
 
@@ -148,7 +149,7 @@ flowchart TD
 
 ### 安装步骤
 
-1. 从 [GitHub Releases](https://github.com/HSSkyBoy/NyaZygisk/releases/latest) 下载最新的 `release` 包。`debug` 包日志较多，只建议在收集问题日志时使用。
+1. 从 [GitHub Releases](https://github.com/fraer-techet/BakaZygisk/releases/latest) 下载最新的 `release` 包。`debug` 包日志较多，只建议在收集问题日志时使用。
 2. 在 APatch、KernelSU 或 Magisk 管理器中刷入。不支持在 Recovery 中安装。
 3. 重启设备。
 4. 打开模块 WebUI 或查看模块描述，确认监控、Zygote 与守护进程都运行正常。
@@ -169,7 +170,7 @@ flowchart TD
 | APatch / FolkPatch | 用 WebUI「应用排除」，或管理器的逐应用「卸载模块」开关 |
 | Magisk | 用「配置排除列表」或 WebUI；保持「遵守排除列表」关闭 |
 
-KernelSU 与 SukiSU 的全局默认卸载会把所有非 Root 应用都标记为 DenyList，一刀切的卸载可能让模块覆盖层失效，或影响依赖 DenyList 做判断的模块。Magisk 的「遵守排除列表」则是 Magisk 自己的机制，与 NyaZygisk 相互独立，开启后可能与挂载隐藏冲突。
+KernelSU 与 SukiSU 的全局默认卸载会把所有非 Root 应用都标记为 DenyList，一刀切的卸载可能让模块覆盖层失效，或影响依赖 DenyList 做判断的模块。Magisk 的「遵守排除列表」则是 Magisk 自己的机制，与 BakaZygisk 相互独立，开启后可能与挂载隐藏冲突。
 
 ### DenyList 与应用排除
 
@@ -189,7 +190,7 @@ KernelSU 与 SukiSU 的全局默认卸载会把所有非 Root 应用都标记为
 
 ### 打开 WebUI
 
-KernelSU、SukiSU、APatch 与 FolkPatch 可以直接从管理器打开。Magisk 管理器没有模块 WebUI，请借助 WebUI X 或 MMRL。各分页的操作说明见 [WebUI 使用说明](https://nkbe.top/posts/nyazygisk-webui-guide/)。
+KernelSU、SukiSU、APatch 与 FolkPatch 可以直接从管理器打开。Magisk 管理器没有模块 WebUI，请借助 WebUI X 或 MMRL。各分页与设置说明见上方的[离线 WebUI](#离线-webui)。
 
 ## 配置参考
 
@@ -255,7 +256,7 @@ DenyList 只隐藏挂载。要阻止模块加载，请使用应用排除。
 
 ### 反馈问题
 
-请到 [GitHub Issues](https://github.com/HSSkyBoy/NyaZygisk/issues) 反馈，并附上：
+请到 [GitHub Issues](https://github.com/fraer-techet/BakaZygisk/issues) 反馈，并附上：
 
 1. WebUI「复制诊断」生成的摘要，内含版本、环境、状态、设置与已启用模块。
 2. 问题的重现步骤。
@@ -264,8 +265,8 @@ DenyList 只隐藏挂载。要阻止模块加载，请使用应用排除。
 ## 构建
 
 ```sh
-git clone --recurse-submodules https://github.com/HSSkyBoy/NyaZygisk.git
-cd NyaZygisk
+git clone --recurse-submodules https://github.com/fraer-techet/BakaZygisk.git
+cd BakaZygisk
 ./gradlew zipRelease
 ```
 
@@ -273,8 +274,8 @@ cd NyaZygisk
 
 ## 社区
 
-- Telegram 频道：[@NyaZygisk](https://t.me/nyazygisk)
-- 问题反馈：[GitHub Issues](https://github.com/HSSkyBoy/NyaZygisk/issues)
+- Telegram 频道：[@BakaZygisk](https://t.me/bakazygisk)
+- 问题反馈：[GitHub Issues](https://github.com/fraer-techet/BakaZygisk/issues)
 
 ## 致谢
 

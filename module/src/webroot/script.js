@@ -4,8 +4,8 @@ const CONFIG_DIR = "/data/system_de/0/.nz";
 const MODULE_BIN_DIR = "/data/adb/modules/zygisksu/bin";
 const PACKAGES_LIST_PATH = "/data/system/packages.list";
 const MODULE_MARKER = "@@NZMOD@@ ";
-const LANG_STORAGE_KEY = "nyazygisk.lang";
-const PENDING_STORAGE_KEY = "nyazygisk.pending_restart";
+const LANG_STORAGE_KEY = "bakazygisk.lang";
+const PENDING_STORAGE_KEY = "bakazygisk.pending_restart";
 const GOOD_STATUSES = new Set(["running", "injected", "tracing", "agent"]);
 const BAD_STATUSES = new Set(["stopped", "exited", "crashed", "not_injected"]);
 const ALLOWED_CONFIG_KEYS = new Set([
@@ -18,8 +18,8 @@ const ALLOWED_CONFIG_KEYS = new Set([
 ]);
 const PACKAGE_RE = /^[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)+$/;
 const ALLOWED_EXTERNAL_URLS = new Set([
-  "https://t.me/nyazygisk",
-  "https://github.com/HSSkyBoy/NyaZygisk",
+  "https://t.me/bakazygisk",
+  "https://github.com/fraer-techet/BakaZygisk",
 ]);
 
 const SUPPORTED_LOCALES = [
@@ -338,6 +338,8 @@ function openLanguagePicker() {
   renderLanguagePicker();
   const modal = $("lang-modal");
   modal.hidden = false;
+  document.body.classList.add("modal-open");
+  $("btn-lang").setAttribute("aria-expanded", "true");
   const active = modal.querySelector('.lang-option[aria-checked="true"]') || $("btn-lang-close");
   if (active && typeof active.focus === "function") {
     active.focus();
@@ -348,7 +350,9 @@ function closeLanguagePicker() {
   const modal = $("lang-modal");
   if (modal.hidden) return;
   modal.hidden = true;
+  document.body.classList.remove("modal-open");
   const trigger = $("btn-lang");
+  trigger.setAttribute("aria-expanded", "false");
   if (trigger && typeof trigger.focus === "function") {
     trigger.focus();
   }
@@ -450,7 +454,7 @@ function escapeHtml(text) {
 }
 
 function getExec() {
-  const exec = window.NeoZygiskWebUi && window.NeoZygiskWebUi.exec;
+  const exec = window.BakaZygiskWebUi && window.BakaZygiskWebUi.exec;
   return typeof exec === "function" ? exec : null;
 }
 
@@ -486,8 +490,8 @@ async function copyText(text) {
 }
 
 function shellQuoteArg(value) {
-  if (window.NeoZygiskWebUi && typeof window.NeoZygiskWebUi.shellQuote === "function") {
-    return window.NeoZygiskWebUi.shellQuote(value);
+  if (window.BakaZygiskWebUi && typeof window.BakaZygiskWebUi.shellQuote === "function") {
+    return window.BakaZygiskWebUi.shellQuote(value);
   }
   return `'${String(value).replace(/'/g, "'\\''")}'`;
 }
@@ -533,7 +537,7 @@ function buildDiagnosticSummary() {
   if (data.ksu_policy_cache) liveDetails.push(`ksu_policy_cache=${data.ksu_policy_cache}`);
 
   const lines = [
-    "### NyaZygisk Diagnostics",
+    "### BakaZygisk Diagnostics",
     `- Version: ${data.version || "unknown"}${data.versionCode ? ` (${data.versionCode})` : ""}`,
     `- Root: ${rootText}${formatKsuUapiSuffix(data)}`,
   ];
@@ -1119,6 +1123,11 @@ async function refresh(showSuccessToast) {
   }
 }
 
+function formatStatusLabel(label, abiLabel) {
+  const abi = abiLabel ? ` <span class="status-abi">(${escapeHtml(abiLabel)})</span>` : "";
+  return `${escapeHtml(label)}${abi}`;
+}
+
 function renderOverview() {
   if (!snapshot) {
     renderFailure();
@@ -1136,14 +1145,14 @@ function renderOverview() {
   $("v-abi").textContent = data.device_abi || "-";
   $("v-subtitle").textContent = [data.version, rootText !== "-" ? rootText : ""]
     .filter(Boolean).join(" · ") || "-";
-  $("v-about-version").textContent = data.version ? `NyaZygisk ${data.version}` : "NyaZygisk";
+  $("v-about-version").textContent = data.version ? `BakaZygisk ${data.version}` : "BakaZygisk";
 
   const monitor = normalizeStatus(data.monitor_status);
   const zygote = getAbiStatus(data, "zygote");
   const daemon = getAbiStatus(data, "daemon");
   const abiLabel = formatAbiLabel(zygote.rawAbi || daemon.rawAbi);
-  $("l-zygote").textContent = abiLabel ? `${t("zygote")} (${abiLabel})` : t("zygote");
-  $("l-daemon").textContent = abiLabel ? `${t("daemon")} (${abiLabel})` : t("daemon");
+  $("l-zygote").innerHTML = formatStatusLabel(t("zygote"), abiLabel);
+  $("l-daemon").innerHTML = formatStatusLabel(t("daemon"), abiLabel);
   renderStatus("v-monitor", monitor);
   renderStatus("v-zygote", zygote.status);
   renderStatus("v-daemon", daemon.status);
@@ -1158,7 +1167,7 @@ function renderFailure() {
   renderStatus("v-daemon", "unknown");
   renderHero("unknown", "unknown", "");
   $("v-subtitle").textContent = "-";
-  $("v-about-version").textContent = "NyaZygisk";
+  $("v-about-version").textContent = "BakaZygisk";
   $("v-root").textContent = "-";
   $("v-rom").textContent = "-";
   $("t-rom").hidden = true;
@@ -1480,20 +1489,20 @@ function appsCommand(includePmList) {
 }
 
 function listUserPackagesFromBridge() {
-  if (window.NeoZygiskWebUi && typeof window.NeoZygiskWebUi.listUserPackages === "function") {
-    return window.NeoZygiskWebUi.listUserPackages();
+  if (window.BakaZygiskWebUi && typeof window.BakaZygiskWebUi.listUserPackages === "function") {
+    return window.BakaZygiskWebUi.listUserPackages();
   }
   return null;
 }
 
 // Uses the active WebUI manager bridge package API in bounded chunks for display names.
 function loadAppLabels(packages) {
-  if (window.NeoZygiskWebUi && typeof window.NeoZygiskWebUi.getPackagesInfo === "function") {
-    return window.NeoZygiskWebUi.getPackagesInfo(packages, 100);
+  if (window.BakaZygiskWebUi && typeof window.BakaZygiskWebUi.getPackagesInfo === "function") {
+    return window.BakaZygiskWebUi.getPackagesInfo(packages, 100);
   }
   const bridge =
-    window.NeoZygiskWebUi && typeof window.NeoZygiskWebUi.getBridge === "function"
-      ? window.NeoZygiskWebUi.getBridge()
+    window.BakaZygiskWebUi && typeof window.BakaZygiskWebUi.getBridge === "function"
+      ? window.BakaZygiskWebUi.getBridge()
       : window.ksu;
   if (!bridge || typeof bridge.getPackagesInfo !== "function" || !packages.length) {
     return {};

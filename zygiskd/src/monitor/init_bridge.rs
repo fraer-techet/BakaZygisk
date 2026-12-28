@@ -498,7 +498,7 @@ mod tests {
 
     #[test]
     fn binds_and_verifies_scm_credentials_roundtrip() {
-        let workdir = format!("/tmp/nya_ib_unit_{}", std::process::id());
+        let workdir = format!("/tmp/baka_ib_unit_{}", std::process::id());
         let salt = "0123456789abcdef0123456789abcdef";
         let rx = bind_abstract_event_socket(&workdir, salt, false).unwrap();
 
@@ -511,7 +511,7 @@ mod tests {
             None,
         )
         .unwrap();
-        let reply_name = format!("nya_ib_reply_{}", std::process::id());
+        let reply_name = format!("baka_ib_reply_{}", std::process::id());
         let tx_addr = SocketAddrUnix::new_abstract_name(reply_name.as_bytes()).unwrap();
         bind(&tx, &tx_addr).unwrap();
 
@@ -567,7 +567,7 @@ mod tests {
 
     #[test]
     fn sockcreate_guard_writes_at_offset_zero_and_resets_on_drop() {
-        let dir = std::env::temp_dir().join(format!("nya_sockcreate_{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("baka_sockcreate_{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let missing_primary = dir.join("missing_thread_self");
@@ -596,7 +596,7 @@ mod tests {
 
     #[test]
     fn accepts_clone_newpid_before_exec_using_cred_pid() {
-        let workdir = format!("/tmp/nya_ib_newpid_{}", std::process::id());
+        let workdir = format!("/tmp/baka_ib_newpid_{}", std::process::id());
         let salt = "0123456789abcdef0123456789abcdef";
         let rx = bind_abstract_event_socket(&workdir, salt, false).unwrap();
 
@@ -609,7 +609,7 @@ mod tests {
             None,
         )
         .unwrap();
-        let reply_name = format!("nya_ib_newpid_reply_{}", std::process::id());
+        let reply_name = format!("baka_ib_newpid_reply_{}", std::process::id());
         let tx_addr = SocketAddrUnix::new_abstract_name(reply_name.as_bytes()).unwrap();
         bind(&tx, &tx_addr).unwrap();
 
@@ -639,7 +639,7 @@ mod tests {
 
     #[test]
     fn acks_rejected_before_exec_immediately_to_avoid_child_stall() {
-        let workdir = format!("/tmp/nya_ib_rej_{}", std::process::id());
+        let workdir = format!("/tmp/baka_ib_rej_{}", std::process::id());
         let salt = "0123456789abcdef0123456789abcdef";
         let rx = bind_abstract_event_socket(&workdir, salt, false).unwrap();
 
@@ -652,7 +652,7 @@ mod tests {
             None,
         )
         .unwrap();
-        let reply_name = format!("nya_ib_rej_reply_{}", std::process::id());
+        let reply_name = format!("baka_ib_rej_reply_{}", std::process::id());
         let tx_addr = SocketAddrUnix::new_abstract_name(reply_name.as_bytes()).unwrap();
         bind(&tx, &tx_addr).unwrap();
 

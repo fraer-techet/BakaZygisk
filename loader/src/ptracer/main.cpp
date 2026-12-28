@@ -56,7 +56,7 @@ void handle_interrupt(int /*sig*/) {
 }
 
 void print_usage(const char *tool_name) {
-    fprintf(stderr, "NyaZygisk Tracer %s\n", ZKSU_VERSION);
+    fprintf(stderr, "BakaZygisk Tracer %s\n", ZKSU_VERSION);
     fprintf(stderr,
             "usage: %s trace <pid> [--spawn | --standalone | --recover | --system_server | "
             "--init-agent | --zn-other] | version\n",
@@ -221,7 +221,7 @@ int main(int argc, char **argv) {
         return handle_trace(static_cast<int>(trace_argv.size()), trace_argv.data());
     }
     if (command == "version"sv) {
-        printf("NyaZygisk Tracer %s\n", ZKSU_VERSION);
+        printf("BakaZygisk Tracer %s\n", ZKSU_VERSION);
         return EXIT_SUCCESS;
     }
 

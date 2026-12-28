@@ -1056,7 +1056,7 @@ static bool execute_remote_injection(int pid, struct user_regs_struct &regs, con
     }
 
     // Remotely call our entry(start_addr, block_size, path, mode) function
-    LOGI("calling the injector's entry function to initialize NyaZygisk");
+    LOGI("calling the injector's entry function to initialize BakaZygisk");
     args.clear();
     args.push_back((uintptr_t) start_addr);
     args.push_back(block_size);
