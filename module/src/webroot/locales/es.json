@@ -87,5 +87,7 @@
   "apps_no_match": "Sin coincidencias",
   "pending_restart": "Reiniciar app",
   "shared_uid": "Comparte UID con {n} paquete(s); cambian juntos",
-  "shared_uid_system": "Comparte UID con un paquete del sistema y no puede excluirse"
+  "shared_uid_system": "Comparte UID con un paquete del sistema y no puede excluirse",
+  "reload_modules": "Recargar módulos",
+  "modules_reload_failed": "No se pudieron recargar los módulos"
 }

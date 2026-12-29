@@ -87,5 +87,7 @@
   "apps_no_match": "Không có ứng dụng phù hợp",
   "pending_restart": "Cần khởi động lại",
   "shared_uid": "Dùng chung UID với {n} gói khác; sẽ chuyển đổi cùng nhau",
-  "shared_uid_system": "Dùng chung UID với gói hệ thống nên không thể loại trừ"
+  "shared_uid_system": "Dùng chung UID với gói hệ thống nên không thể loại trừ",
+  "reload_modules": "Tải lại mô-đun",
+  "modules_reload_failed": "Không thể tải lại mô-đun"
 }

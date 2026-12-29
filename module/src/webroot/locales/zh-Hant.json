@@ -87,5 +87,7 @@
   "apps_no_match": "沒有符合的應用",
   "pending_restart": "需重啟應用",
   "shared_uid": "與另外 {n} 個套件共用 UID，會一起切換",
-  "shared_uid_system": "與系統套件共用 UID，無法排除"
+  "shared_uid_system": "與系統套件共用 UID，無法排除",
+  "reload_modules": "重新載入模組",
+  "modules_reload_failed": "無法重新載入模組"
 }

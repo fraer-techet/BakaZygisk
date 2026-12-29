@@ -785,6 +785,44 @@ main {
   gap: 10px;
 }
 
+.reload-modules-button {
+  width: 100%;
+  min-height: 46px;
+  margin: 0 0 12px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: background-color 0.2s var(--ease), transform 0.15s var(--ease);
+}
+
+.reload-modules-button svg {
+  width: 19px;
+  height: 19px;
+}
+
+.reload-modules-button:active {
+  background: var(--surface-container-highest);
+  color: var(--on-surface);
+  transform: scale(0.985);
+}
+
+.reload-modules-button:disabled {
+  opacity: 0.6;
+}
+
+.reload-modules-button.loading svg {
+  animation: spin 0.8s linear infinite;
+}
+
 .module {
   min-width: 0;
   padding: 16px;
