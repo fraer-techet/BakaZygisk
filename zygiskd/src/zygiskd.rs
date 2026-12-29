@@ -214,6 +214,20 @@ impl AppContext {
         if let Some(work_dir) = TMP_PATH.get() {
             prune_stale_zn_libs_in(Path::new(work_dir), Path::new(constants::PATH_MODULES_DIR));
         }
+        // Refresh drops records for modules that were disabled, removed, or whose library
+        // disappeared, while keeping reports for libraries in modules that are still active.
+        {
+            let active_roots: Vec<PathBuf> =
+                crate::zn_config::iter_active_module_dirs(Path::new(constants::PATH_MODULES_DIR))
+                    .into_iter()
+                    .filter_map(|(_, dir)| fs::canonicalize(dir).ok())
+                    .collect();
+            let mut states = self.zn_states.lock().unwrap();
+            states.retain(|lib, _| {
+                lib.is_file() && active_roots.iter().any(|root| lib.starts_with(root))
+            });
+            write_zn_state_file(&states);
+        }
         self.reap_companions();
         info!("Module snapshot refreshed: {} module(s) {:?}", count, names);
         Ok(count)
