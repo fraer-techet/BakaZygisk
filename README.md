@@ -72,7 +72,7 @@ Leftover records are often easier to detect than the module itself, so cleanup i
 
 ### Advanced hiding options
 
-These change how modules are loaded and can affect stability, so they are off by default.
+These change how modules are loaded and can affect stability. Anonymous memory is enabled by default in v1.1.0; the built-in linker remains opt-in.
 
 | Option | What it does | When to use it |
 | :--- | :--- | :--- |
@@ -211,7 +211,7 @@ WebUI settings are saved in `/data/system_de/0/.nz/config.prop`, which you can a
 | :--- | :---: | :--- | :--- |
 | `init_agent` | `1` | After reboot | Monitor through the `init` bridge; `0` forces `ptrace` |
 | `plt_engine` | `yukiplt` | After reboot | PLT hook engine for ZN modules on `arm64`/`arm`/`x86_64`: `yukiplt`, `bytehook`, or `lsplt` (`riscv64` always uses `lsplt`) |
-| `anonymous_memory` | `0` | After reboot | Experimental: anonymize module mappings |
+| `anonymous_memory` | `1` | After reboot | Anonymize module mappings and clear executable+writable mappings (set to `0` if stability issues occur) |
 | `custom_linker` | `0` | After reboot | Experimental: load modules with the built-in ELF linker |
 | `exclude_apps` | empty | Next app launch | Comma-separated package names to exclude |
 | `exclude_unmount` | `1` | Next app launch | Whether excluded apps also have module mounts hidden (overrides root manager DenyList / default unmount) |
@@ -247,7 +247,7 @@ DenyList only hides mounts. Use app exclusion to stop modules from loading.
 
 ### Should I enable anonymous memory or the built-in linker?
 
-Usually not. Enable them only if the target app is known to scan for those traces, and turn them off first if something breaks.
+Anonymous memory is on by default and makes module mappings anonymous and non-writable/executable. Turn it off if a target app or module becomes unstable. Enable the built-in linker only if the target app is known to inspect loaded libraries.
 
 ### Will it pass every detector?
 

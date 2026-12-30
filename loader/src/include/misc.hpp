@@ -2,6 +2,7 @@
 
 #include <pthread.h>
 
+#include <cstddef>
 #include <string_view>
 
 // Constants for Android Isolated UID range.
@@ -57,3 +58,7 @@ int parse_int(std::string_view s);
 // stays readable through PTRACE_GETEVENTMSG, in that task and in every child forked from it.
 // From 5.3 ptrace_report_syscall() zeroes it when the tracee resumes, and 5.19 every stop does.
 bool kernel_keeps_ptrace_message();
+
+// Replaces thread names that identify BakaZygisk or its hook engines with system-like
+// Binder names. Only non-main threads in the current process are touched.
+std::size_t mask_sensitive_thread_names();

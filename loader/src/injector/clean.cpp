@@ -140,7 +140,8 @@ bool is_anonymous_memory_enabled() {
     if (g_has_config_overrides.load(std::memory_order_acquire)) {
         return g_override_anon_mem.load(std::memory_order_relaxed);
     }
-    return config_line_present("anonymous_memory", "1");
+    // v1.1.0 enables map scrubbing by default; an explicit 0 remains the opt-out.
+    return !config_line_present("anonymous_memory", "0");
 }
 
 // Opt-in, like anonymous_memory: the custom module loader (loader/src/linker/) is

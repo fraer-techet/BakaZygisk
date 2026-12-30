@@ -88,7 +88,7 @@ struct EntryConfig {
 EntryConfig read_entry_config() {
     EntryConfig cfg;
     std::string value;
-    if (read_local_config_value("anonymous_memory", value) && value == "1") {
+    if (!read_local_config_value("anonymous_memory", value) || value != "0") {
         cfg.anon_mem = 1;
     }
     if (read_local_config_value("custom_linker", value) && value == "1") {

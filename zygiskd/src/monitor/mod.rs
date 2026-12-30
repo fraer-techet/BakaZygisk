@@ -84,6 +84,7 @@ const MAX_CTL_PAYLOAD_LEN: usize = 65536;
 const CTL_HEADER_LEN: usize = 8;
 const MAX_CTL_DATAGRAMS_PER_TICK: usize = 64;
 const MAX_INIT_EVENTS_PER_TICK: usize = 64;
+const DAEMON_WATCHDOG_RETRY: Duration = Duration::from_millis(500);
 
 fn open_pidfd(pid: i32) -> io::Result<OwnedFd> {
     // SAFETY: `pidfd_open(pid, 0)` returns a new CLOEXEC fd (Linux 5.3+) or `-1` with errno.
@@ -158,6 +159,7 @@ struct AppMonitor {
     bootstrap_started: Option<Instant>,
     bootstrap_abort_sent: bool,
     injecting_sentinel_active: bool,
+    daemon_watchdog_retry_at: Option<Instant>,
     init_reconfig_injector: Option<i32>,
     resumed_orphan_zygote: bool,
     status_tracker: StatusTracker,
@@ -337,6 +339,7 @@ impl AppMonitor {
             bootstrap_started: None,
             bootstrap_abort_sent: false,
             injecting_sentinel_active: false,
+            daemon_watchdog_retry_at: None,
             init_reconfig_injector: None,
             resumed_orphan_zygote: false,
             status_tracker,
@@ -931,7 +934,7 @@ impl AppMonitor {
 
         // Role 3: ABI `zygiskd` daemon exit.
         if self.abi.handle_daemon_exit_if_match(pid, status) {
-            self.sync_status();
+            self.respawn_daemon_after_exit();
             return;
         }
 
@@ -1047,6 +1050,60 @@ impl AppMonitor {
         }
     }
 
+    /// Restores the per-ABI daemon after the system (or a bug) kills it.
+    ///
+    /// The daemon is intentionally stateless between requests: it holds the current module
+    /// snapshot and can be recreated from disk at any time. The monitor is the long-lived
+    /// watchdog, so a dead daemon does not have to wait for a new app launch or a reboot.
+    fn respawn_daemon_after_exit(&mut self) {
+        if self.should_exit || self.tracing_state != MonitorTracingState::Tracing {
+            self.sync_status();
+            return;
+        }
+        if let Some(retry_at) = self.daemon_watchdog_retry_at
+            && Instant::now() < retry_at
+        {
+            log::warn!("watchdog: zygiskd{} restart deferred", self.abi.abi_name);
+            self.sync_status();
+            return;
+        }
+
+        let (running, started) = self.abi.ensure_daemon_created();
+        if running {
+            self.daemon_watchdog_retry_at = None;
+            if started {
+                log::info!(
+                    "watchdog: respawned zygiskd{} (pid {})",
+                    self.abi.abi_name,
+                    self.abi.status().daemon_pid
+                );
+            }
+        } else {
+            self.daemon_watchdog_retry_at = Some(Instant::now() + DAEMON_WATCHDOG_RETRY);
+            log::warn!(
+                "watchdog: could not respawn zygiskd{}; retrying in {}ms",
+                self.abi.abi_name,
+                DAEMON_WATCHDOG_RETRY.as_millis()
+            );
+        }
+        self.sync_status();
+    }
+
+    fn watchdog_tick(&mut self) {
+        if self.should_exit || self.tracing_state != MonitorTracingState::Tracing {
+            return;
+        }
+        let daemon_dead = self.abi.status().daemon_pid == -1;
+        if !daemon_dead || self.daemon_watchdog_retry_at.is_none() {
+            return;
+        }
+        if let Some(retry_at) = self.daemon_watchdog_retry_at
+            && Instant::now() >= retry_at
+        {
+            self.respawn_daemon_after_exit();
+        }
+    }
+
     fn schedule_recovery(&mut self) {
         if self.backend == MonitorBackendKind::Agent
             && self.tracing_state == MonitorTracingState::Tracing
@@ -1110,6 +1167,7 @@ impl AppMonitor {
         self.poll_unwatched_zygote_liveness();
         self.sweep_recovery();
         self.sweep_missed_zygote_watch();
+        self.watchdog_tick();
     }
 
     fn sweep_missed_zygote_watch(&mut self) {

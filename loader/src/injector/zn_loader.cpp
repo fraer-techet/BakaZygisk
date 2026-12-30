@@ -2,6 +2,7 @@
 #include "zn_api.hpp"
 #include "zn_hook.hpp"
 #include "logging.hpp"
+#include "misc.hpp"
 #include "daemon.hpp"
 #include "dl.hpp"
 #include "module_loader.hpp"
@@ -253,6 +254,7 @@ void loadAllModules(unsigned char connect_retry) {
     if (system_loaded > 0) {
         clean_linker_trace(kZnModuleMemfdName, system_loaded, system_unloaded, /*unload_soinfo=*/true);
     }
+    static_cast<void>(mask_sensitive_thread_names());
 }
 
 bool loadModulesFromBootstrapFd(int boot_fd) {
@@ -355,6 +357,7 @@ bool loadModulesFromBootstrapFd(int boot_fd) {
         const bool dropped = dropped_memfd || dropped_staged;
         Linker::resetCounters(system_loaded, dropped ? system_loaded : system_unloaded);
     }
+    static_cast<void>(mask_sensitive_thread_names());
     return true;
 }
 

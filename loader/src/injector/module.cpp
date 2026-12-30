@@ -491,6 +491,7 @@ void ZygiskContext::run_modules_pre() {
         }
         ++it;
     }
+    static_cast<void>(mask_sensitive_thread_names());
 }
 
 void ZygiskContext::run_modules_post() {
@@ -538,6 +539,7 @@ void ZygiskContext::run_modules_post() {
                 has_flag(APP_SPECIALIZE) && (modules.size() - modules_unloaded) > 0;
         }
     }
+    static_cast<void>(mask_sensitive_thread_names());
 }
 
 void ZygiskContext::app_specialize_pre() {
@@ -596,7 +598,10 @@ void ZygiskContext::app_specialize_pre() {
         is_webview_zygote ||
         (args.app->is_child_zygote != nullptr && *args.app->is_child_zygote);
     if (is_child_zygote) {
-        flags |= IS_CHILD_ZYGOTE;
+        // Child zygotes (notably app_zygote) are commonly used by detection apps for
+        // out-of-process checks. Never load modules into them, and always give them the
+        // Clean mount namespace before they can spawn an isolated helper.
+        flags |= IS_CHILD_ZYGOTE | DO_REVERT_UNMOUNT;
     }
 
     // Keep all isolated processes and app-zygotes aligned with webview_zygote in the Clean
@@ -606,22 +611,17 @@ void ZygiskContext::app_specialize_pre() {
     if (is_unresolved_isolated) {
         flags |= DO_REVERT_UNMOUNT;
     } else if (is_isolated_aid) {
-        const bool exclude_opt_out =
-            (info_flags & PROCESS_EXCLUDED) == PROCESS_EXCLUDED &&
-            (info_flags & UNMOUNT_MASK) == 0;
-        const bool is_privileged_owner =
-            (info_flags & (PROCESS_IS_MANAGER | PROCESS_GRANTED_ROOT)) != 0;
-        if (!exclude_opt_out && !is_privileged_owner) {
-            flags |= DO_REVERT_UNMOUNT;
-        }
+        // Isolated services must never inherit a module-overlaid mount table, even when
+        // their owner app is explicitly allowed to run modules.
+        flags |= DO_REVERT_UNMOUNT;
     }
 
     // User apps picked in the WebUI never load any module. The daemon only ever sets this
     // flag for regular app uids, so system_server and system apps are not affected.
     // Unresolved isolated processes also skip module loading so excluded apps' isolated
     // services cannot bypass the exclusion list.
-    const bool excluded =
-        is_unresolved_isolated || (info_flags & PROCESS_EXCLUDED) == PROCESS_EXCLUDED;
+    const bool excluded = is_unresolved_isolated || is_isolated_aid || is_child_zygote ||
+                          (info_flags & PROCESS_EXCLUDED) == PROCESS_EXCLUDED;
     if (excluded) {
         LOGV("[%s] is excluded from loading modules (unresolved_isolated=%d)", process,
              is_unresolved_isolated ? 1 : 0);
@@ -853,4 +853,3 @@ bool ZygiskContext::switch_to_clean_mount_namespace(bool is_child_zygote) {
 
     return true;
 }
-

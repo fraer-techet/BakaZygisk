@@ -1130,7 +1130,7 @@ async function refresh(showSuccessToast) {
     // the UI state instead of overwriting it with the stale config.prop snapshot.
     if (configWrite === writeBeforeRead) {
       const config = parseProp(sections.config);
-      $("anonymous-memory").checked = config.anonymous_memory === "1";
+      $("anonymous-memory").checked = config.anonymous_memory !== "0";
       $("custom-linker").checked = config.custom_linker === "1";
       $("init-agent").checked = config.init_agent !== "0";
       savedExcludeUnmount = config.exclude_unmount !== "0";
